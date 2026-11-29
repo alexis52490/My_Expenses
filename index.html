@@ -1,450 +1,260 @@
-7<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Personal Finance Tracker</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-alt: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
-    header { background: var(--card); padding: 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-    header h1 { margin: 0; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
-    .badge { font-size: 0.7rem; background: rgba(34,197,94,0.15); color: var(--green); padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(34,197,94,0.3); }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
-    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .stat-card { background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
-    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
-    .val-green { color: var(--green); }
-    .val-red { color: var(--red); }
-    .val-amber { color: var(--amber); }
-    .val-blue { color: var(--accent); }
-
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-
-    .section { display: none; }
-    .section.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 0.95rem; }
-    .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 8px; }
-    .row:last-child { border-bottom: none; }
-    .row-main { flex: 1; }
-    .row-title { font-size: 0.9rem; font-weight: 600; }
-    .row-sub { font-size: 0.75rem; color: var(--muted); }
-    .row-right { display: flex; align-items: center; gap: 8px; }
-
-    input[type="number"], input[type="text"], select {
-      background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 10px; border-radius: 8px; font-size: 0.85rem; width: 100%;
-    }
-    .inline-input { width: 105px !important; text-align: right; font-weight: 600; }
-    .btn { background: var(--accent); color: #0f172a; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .paid-tag { text-decoration: line-through; opacity: 0.55; }
-    .pill-paid { background: rgba(34,197,94,0.2); color: var(--green); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(34,197,94,0.4); }
-    .pill-unpaid { background: rgba(245,158,11,0.15); color: var(--amber); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(245,158,11,0.4); }
-    .backup-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Personal Finance Tracker</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --border:#334155; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); padding-bottom:80px; }
+  header { background:var(--card); padding:14px 16px; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:1.1rem; }
+  .badge { font-size:0.7rem; background:rgba(34,197,94,0.15); color:var(--green); padding:3px 8px; border-radius:99px; border:1px solid rgba(34,197,94,0.3); }
+  .container { max-width:680px; margin:0 auto; padding:12px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+  .stat { background:var(--card); padding:11px; border-radius:10px; border:1px solid var(--border); }
+  .stat-lbl { font-size:0.7rem; color:var(--muted); text-transform:uppercase; }
+  .stat-val { font-size:1.1rem; font-weight:700; margin-top:3px; }
+  .c-green { color:var(--green); } .c-red { color:var(--red); } .c-amber { color:var(--amber); } .c-blue { color:var(--accent); }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; }
+  .tab { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:8px 13px; border-radius:99px; font-size:0.8rem; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+  .sec { display:none; } .sec.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:13px; margin-bottom:10px; }
+  .card-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; font-size:0.92rem; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:8px; }
+  .row:last-child { border-bottom:none; }
+  .r-main { flex:1; } .r-title { font-size:0.88rem; font-weight:600; } .r-sub { font-size:0.74rem; color:var(--muted); }
+  .r-right { display:flex; align-items:center; gap:6px; }
+  input, select, textarea { background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:8px; font-size:0.85rem; width:100%; }
+  .in-num { width:105px; text-align:right; font-weight:600; }
+  button { cursor:pointer; touch-action:manipulation; }
+  .btn { background:var(--accent); color:#0f172a; border:none; padding:9px 13px; border-radius:8px; font-weight:700; font-size:0.82rem; }
+  .btn-sm { padding:5px 9px; font-size:0.74rem; }
+  .btn-out { background:transparent; color:var(--text); border:1px solid var(--border); }
+  .btn-del { background:rgba(239,68,68,0.15); color:var(--red); border:1px solid rgba(239,68,68,0.3); }
+  .paid-txt { text-decoration:line-through; opacity:0.5; }
+  .p-paid { background:rgba(34,197,94,0.2); color:var(--green); padding:4px 8px; border-radius:6px; font-size:0.72rem; font-weight:700; border:1px solid rgba(34,197,94,0.4); }
+  .p-unpaid { background:rgba(245,158,11,0.15); color:var(--amber); padding:4px 8px; border-radius:6px; font-size:0.72rem; font-weight:700; border:1px solid rgba(245,158,11,0.4); }
+</style>
 </head>
 <body>
-
 <header>
-  <h1>
-    <span>Finance Tracker</span>
-    <span class="badge" id="saveStatus">Saved Locally</span>
-  </h1>
+  <h1>Finance Tracker</h1>
+  <span class="badge" id="statusBadge">Saved Locally</span>
 </header>
 
 <div class="container">
-  <!-- TOP SUMMARY -->
-  <div class="summary-grid">
-    <div class="stat-card">
-      <div class="stat-label">Total Bank Funds</div>
-      <div class="stat-val val-green" id="totalBank">₱0.00</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Unpaid Loans & School</div>
-      <div class="stat-val val-red" id="totalDebt">₱0.00</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Monthly Fixed Bills</div>
-      <div class="stat-val val-amber" id="totalBills">₱0.00</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Logged Spending / Income</div>
-      <div class="stat-val val-blue" id="netTx">₱0.00</div>
-    </div>
+  <div class="grid-2">
+    <div class="stat"><div class="stat-lbl">Total Bank Funds</div><div class="stat-val c-green" id="sumBank">₱0.00</div></div>
+    <div class="stat"><div class="stat-lbl">Unpaid Loans/School</div><div class="stat-val c-red" id="sumDebt">₱0.00</div></div>
+    <div class="stat"><div class="stat-lbl">Monthly Bills</div><div class="stat-val c-amber" id="sumBills">₱0.00</div></div>
+    <div class="stat"><div class="stat-lbl">Daily Net Log</div><div class="stat-val c-blue" id="sumTx">₱0.00</div></div>
   </div>
 
-  <!-- NAVIGATION TABS -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('banks', this)">Banks & Savings</button>
-    <button class="tab-btn" onclick="switchTab('loans', this)">Loans & Installments</button>
-    <button class="tab-btn" onclick="switchTab('bills', this)">Monthly Bills</button>
-    <button class="tab-btn" onclick="switchTab('tx', this)">Daily Log</button>
-    <button class="tab-btn" onclick="switchTab('backup', this)">Backup / Reset</button>
+  <div class="tabs" id="tabBar">
+    <button type="button" class="tab active" data-tab="banks">Banks</button>
+    <button type="button" class="tab" data-tab="loans">Loans</button>
+    <button type="button" class="tab" data-tab="bills">Bills</button>
+    <button type="button" class="tab" data-tab="tx">Daily Log</button>
+    <button type="button" class="tab" data-tab="backup">Backup</button>
   </div>
 
-  <!-- 1. BANKS & SAVINGS -->
-  <div id="tab-banks" class="section active">
+  <div id="sec-banks" class="sec active">
     <div class="card">
-      <div class="card-header">
-        <span>Bank & E-Wallet Balances</span>
-        <span style="font-size:0.75rem;color:var(--muted)">Tap amount to edit</span>
-      </div>
+      <div class="card-hd"><span>Bank & E-Wallet Funds</span><span class="r-sub">Tap to edit</span></div>
       <div id="bankList"></div>
-      <div class="form-grid" style="margin-top:12px;">
-        <input type="text" id="newBankName" placeholder="New Bank / Goal Name" />
-        <input type="number" id="newBankBal" placeholder="Amount (₱)" step="0.01" />
+      <div class="grid-2" style="margin-top:10px;margin-bottom:8px;">
+        <input type="text" id="newBankName" placeholder="Bank / Goal Name">
+        <input type="number" id="newBankBal" placeholder="Amount (₱)" step="0.01">
       </div>
-      <button class="btn" style="width:100%;margin-top:8px;" onclick="addBank()">+ Add Account / Savings Goal</button>
+      <button type="button" class="btn" id="btnAddBank" style="width:100%;">+ Add Account</button>
     </div>
   </div>
 
-  <!-- 2. LOANS & INSTALLMENTS -->
-  <div id="tab-loans" class="section">
-    <div id="loanContainer"></div>
-  </div>
+  <div id="sec-loans" class="sec"><div id="loanList"></div></div>
 
-  <!-- 3. MONTHLY BILLS -->
-  <div id="tab-bills" class="section">
+  <div id="sec-bills" class="sec">
     <div class="card">
-      <div class="card-header">
-        <span>Recurring Monthly Bills</span>
-        <button class="btn btn-sm btn-outline" onclick="resetBillsPaid()">Reset Month</button>
-      </div>
+      <div class="card-hd"><span>Monthly Bills</span><button type="button" class="btn btn-sm btn-out" id="btnResetBills">Reset Month</button></div>
       <div id="billList"></div>
-      <div class="form-grid" style="margin-top:12px;">
-        <input type="text" id="newBillName" placeholder="Bill Name (e.g. WiFi)" />
-        <input type="number" id="newBillAmt" placeholder="Amount (₱)" step="0.01" />
+      <div class="grid-2" style="margin-top:10px;margin-bottom:8px;">
+        <input type="text" id="newBillName" placeholder="Bill Name">
+        <input type="number" id="newBillAmt" placeholder="Amount (₱)" step="0.01">
       </div>
-      <div class="form-grid">
-        <input type="text" id="newBillDue" placeholder="Due Date (e.g. 15th)" />
-        <button class="btn" onclick="addBill()">+ Add Bill</button>
+      <div class="grid-2" style="margin-bottom:0;">
+        <input type="text" id="newBillDue" placeholder="Due Date (e.g. 15th)">
+        <button type="button" class="btn" id="btnAddBill">+ Add Bill</button>
       </div>
     </div>
   </div>
 
-  <!-- 4. DAILY SPENDING & INCOME LOG -->
-  <div id="tab-tx" class="section">
+  <div id="sec-tx" class="sec">
     <div class="card">
-      <div class="card-header"><span>Add Spending or Income (Apol)</span></div>
-      <div class="form-grid">
-        <select id="txType">
-          <option value="expense">Expense (-)</option>
-          <option value="income">Income (+)</option>
-        </select>
-        <input type="number" id="txAmt" placeholder="Amount (₱)" step="0.01" />
+      <div class="card-hd"><span>Log Spending or Income</span></div>
+      <div class="grid-2">
+        <select id="txType"><option value="expense">Expense (-)</option><option value="income">Income (+)</option></select>
+        <input type="number" id="txAmt" placeholder="Amount (₱)" step="0.01">
       </div>
-      <div class="form-grid">
-        <input type="text" id="txDesc" placeholder="Description (e.g. Gas, Apol Aug)" />
+      <div class="grid-2">
+        <input type="text" id="txDesc" placeholder="Note (e.g. Gas, Apol)">
         <select id="txBank"></select>
       </div>
-      <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
-        <input type="checkbox" id="txUpdateBank" checked style="width:auto;" />
-        <label for="txUpdateBank" style="font-size:0.8rem;color:var(--muted);">Automatically adjust selected bank balance</label>
-      </div>
-      <button class="btn" style="width:100%;margin-top:10px;" onclick="addTransaction()">Save Entry</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);margin-bottom:8px;">
+        <input type="checkbox" id="txSync" checked style="width:auto;"> Update bank balance automatically
+      </label>
+      <button type="button" class="btn" id="btnAddTx" style="width:100%;">Save Entry</button>
     </div>
-
-    <div class="card">
-      <div class="card-header"><span>Transaction History</span></div>
-      <div id="txList"></div>
-    </div>
+    <div class="card"><div class="card-hd"><span>History</span></div><div id="txList"></div></div>
   </div>
 
-  <!-- 5. BACKUP & RESTORE -->
-  <div id="tab-backup" class="section">
+  <div id="sec-backup" class="sec">
     <div class="card">
-      <div class="card-header"><span>Data Backup & Restore</span></div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
-        Your edits save automatically in your phone's browser storage. Export a backup copy anytime so you never lose your data if you switch phones or clear browser history.
-      </p>
-      <div class="backup-bar">
-        <button class="btn" onclick="exportData()">Copy / Export Backup</button>
-        <button class="btn btn-outline" onclick="importData()">Paste / Restore Backup</button>
-        <button class="btn btn-danger" onclick="factoryReset()">Reset to Original CSV</button>
+      <div class="card-hd"><span>Backup & Restore</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="btn btn-sm" id="btnExport">Copy Backup</button>
+        <button type="button" class="btn btn-sm btn-out" id="btnImport">Restore Backup</button>
+        <button type="button" class="btn btn-sm btn-del" id="btnReset">Reset CSV</button>
       </div>
-      <textarea id="backupBox" rows="5" placeholder="Backup JSON code appears here..." style="width:100%;margin-top:10px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:0.75rem;"></textarea>
+      <textarea id="backupBox" rows="4" placeholder="Backup code appears here..."></textarea>
     </div>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY = 'personal_finance_tracker_v1';
-
-  const DEFAULT_DATA = {
-    banks: [
-      { id: 'b1', name: 'GoTyme', balance: 30254.00 },
-      { id: 'b2', name: 'Cebuana', balance: 4862.94 },
-      { id: 'b3', name: 'BPI', balance: 4000.00 },
-      { id: 'b4', name: 'CIMB', balance: 3296.00 },
-      { id: 'b5', name: 'UnionBank', balance: 500.00 },
-      { id: 'b6', name: 'MariBank', balance: 0.00 },
-      { id: 'b7', name: 'VYBE', balance: 0.00 },
-{ id: 'b8', name: 'GCash', balance: 0.00 }
-],
-bills: [
-{ id: 'bill1', name: 'Electric', amount: 4000.00, due: '3rd of the month', paid: false },
-{ id: 'bill2', name: 'Water', amount: 500.00, due: '23rd of the month', paid: false },
-{ id: 'bill3', name: 'Internet', amount: 1250.00, due: '27th of the month', paid: false }
-],
-loans: [
-{
-id: 'l_cimb',
-name: 'CIMB Loan (18 Payments)',
-dueNote: 'Monthly Schedule',
-schedule: [
-'DEC','JAN','FEB','MAR','APRIL','MAY','JUN','JUL','AUG',
-'SEPT','OCT','NOV','DEC (Yr2)','JAN (Yr2)','FEB (Yr2)','MAR (Yr2)'
-].map((m, i) => ({ id: 'cimb_' + i, month: m, amount: 5000.00, paid: false }))
-},
-{
-id: 'l_shopee',
-name: 'Shopee Loan (4 Payments)',
-dueNote: 'Monthly Installment',
-schedule: [
-{ id: 'sp_1', month: 'DEC', amount: 4501.59, paid: false },
-{ id: 'sp_2', month: 'JAN', amount: 3487.41, paid: false },
-{ id: 'sp_3', month: 'FEB', amount: 2410.41, paid: false },
-{ id: 'sp_4', month: 'MAR', amount: 1599.57, paid: false }
-]
-},
-{
-id: 'l_school',
-name: 'School Tuition / Fee',
-dueNote: 'Due every 10th of the month',
-schedule: [
-{ id: 'sc_1', month: 'DEC', amount: 2000.00, paid: false },
-{ id: 'sc_2', month: 'JAN', amount: 2000.00, paid: false },
-{ id: 'sc_3', month: 'FEB', amount: 2000.00, paid: false },
-{ id: 'sc_4', month: 'MAR', amount: 2000.00, paid: false },
-{ id: 'sc_5', month: 'APRIL', amount: 2000.00, paid: false }
-]
-},
-{
-id: 'l_gcredit',
-name: 'GCredit (Total Ref: ₱6,271.07)',
-dueNote: 'Due every 4th of the month',
-schedule: [
-{ id: 'gc_1', month: 'DEC', amount: 1000.00, paid: true },
-{ id: 'gc_2', month: 'JAN', amount: 1000.00, paid: false },
-{ id: 'gc_3', month: 'FEB', amount: 1000.00, paid: false },
-{ id: 'gc_4', month: 'MAR', amount: 1000.00, paid: false },
-{ id: 'gc_5', month: 'APR', amount: 1000.00, paid: false },
-{ id: 'gc_6', month: 'MAY', amount: 1000.00, paid: false }
-]
-},
-{
-id: 'l_mari',
-name: 'MariBank Loan',
-dueNote: 'Due every 11th of the month',
-schedule: [
-{ id: 'mr_1', month: 'DEC', amount: 5367.50, paid: true },
-{ id: 'mr_2', month: 'JAN', amount: 5367.50, paid: false },
-{ id: 'mr_3', month: 'FEB', amount: 5367.50, paid: false }
-]
-}
-],
-transactions: []
+const KEY = 'finance_tracker_alexis_v2';
+const INIT = {
+  banks: [
+    {id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},
+    {id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},
+    {id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}
+  ],
+  bills: [
+    {id:'bl1',name:'Electric',amt:4000,due:'3rd of month',paid:false},
+    {id:'bl2',name:'Water',amt:500,due:'23rd of month',paid:false},
+    {id:'bl3',name:'Internet',amt:1250,due:'27th of month',paid:false}
+  ],
+  loans: [
+    {name:'CIMB Loan (18 Payments)',note:'Monthly Schedule',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(m=>({m,amt:5000,paid:false}))},
+    {name:'Shopee Loan (4 Payments)',note:'Monthly Installment',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},
+    {name:'School Tuition / Fee',note:'Due every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(m=>({m,amt:2000,paid:false}))},
+    {name:'GCredit (Ref: ₱6,271.07)',note:'Due every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},
+    {name:'MariBank Loan',note:'Due every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}
+  ],
+  tx: []
 };
-let appData = loadData();
-function loadData() {
-try {
-const saved = localStorage.getItem(STORAGE_KEY);
-return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-} catch (e) {
-return JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+let db = JSON.parse(localStorage.getItem(KEY) || 'null') || JSON.parse(JSON.stringify(INIT));
+const php = n => '₱' + Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(db));
+  const b = document.getElementById('statusBadge');
+  b.textContent = 'Saved ✓';
+  setTimeout(()=> b.textContent = 'Saved Locally', 1000);
+  render();
 }
-}
-function saveData() {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-const badge = document.getElementById('saveStatus');
-badge.textContent = 'Saved ✓';
-setTimeout(() => { badge.textContent = 'Saved Locally'; }, 1200);
-renderAll();
-}
-function fmt(num) {
-return '₱' + Number(num || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-function switchTab(tabId, btn) {
-document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
-document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-document.getElementById('tab-' + tabId).classList.add('active');
-btn.classList.add('active');
-}
-function renderAll() {
-// Summary Totals
-const totalBank = appData.banks.reduce((sum, b) => sum + Number(b.balance || 0), 0);
-let totalDebt = 0;
-appData.loans.forEach(loan => {
-loan.schedule.forEach(item => {
-if (!item.paid) totalDebt += Number(item.amount || 0);
+
+function render() {
+  const sumB = db.banks.reduce((s,x)=>s+Number(x.bal||0),0);
+  let sumD = 0;
+  db.loans.forEach(l=>l.items.forEach(i=>{if(!i.paid) sumD+=Number(i.amt||0);}));
+  const sumBl = db.bills.reduce((s,x)=>s+Number(x.amt||0),0);
+const sumT = db.tx.reduce((s,x)=>x.type==='income'?s+x.amt:s-x.amt,0);
+document.getElementById('sumBank').textContent = php(sumB);
+document.getElementById('sumDebt').textContent = php(sumD);
+document.getElementById('sumBills').textContent = php(sumBl);
+document.getElementById('sumTx').textContent = (sumT>=0?'+':'') + php(sumT);
+const bList = document.getElementById('bankList');
+const bSel = document.getElementById('txBank');
+bList.innerHTML = ''; bSel.innerHTML = '';
+db.banks.forEach((b,i)=>{
+bList.innerHTML += <div class="row"><div class="r-main"><div class="r-title">${b.name}</div></div><div class="r-right"><input type="number" step="0.01" class="in-num" value="${b.bal}" data-bidx="${i}"><button type="button" class="btn btn-sm btn-del" data-delbank="${i}">✕</button></div></div>;
+bSel.innerHTML += <option value="${b.id}">${b.name} (${php(b.bal)})</option>;
 });
+const lList = document.getElementById('loanList');
+lList.innerHTML = '';
+db.loans.forEach((l,li)=>{
+const rem = l.items.filter(x=>!x.paid).reduce((a,b)=>a+Number(b.amt),0);
+const rows = l.items.map((it,si)=><div class="row"><div class="r-main ${it.paid?'paid-txt':''}"><div class="r-title">${it.m}</div></div><div class="r-right"><span class="${it.paid?'paid-txt':''}" style="font-size:0.86rem;font-weight:600;">${php(it.amt)}</span><button type="button" class="${it.paid?'p-paid':'p-unpaid'}" data-loan="${li}" data-step="${si}">${it.paid?'PAID':'MARK PAID'}</button></div></div>).join('');
+lList.innerHTML += <div class="card"><div class="card-hd"><div><div>${l.name}</div><div class="r-sub">${l.note}</div></div><div style="text-align:right;"><div class="r-sub">UNPAID</div><div class="c-red">${php(rem)}</div></div></div>${rows}</div>;
 });
-const totalBills = appData.bills.reduce((sum, b) => sum + Number(b.amount || 0), 0);
-const netTx = appData.transactions.reduce((sum, t) => t.type === 'income' ? sum + t.amount : sum - t.amount, 0);
-document.getElementById('totalBank').textContent = fmt(totalBank);
-document.getElementById('totalDebt').textContent = fmt(totalDebt);
-document.getElementById('totalBills').textContent = fmt(totalBills);
-document.getElementById('netTx').textContent = (netTx >= 0 ? '+' : '') + fmt(netTx);
-// Render Banks
-const bankList = document.getElementById('bankList');
-const txBankSelect = document.getElementById('txBank');
-bankList.innerHTML = '';
-txBankSelect.innerHTML = '';
-appData.banks.forEach((b, idx) => {
-bankList.innerHTML += <div class="row"> <div class="row-main"> <div class="row-title">${b.name}</div> </div> <div class="row-right"> <input type="number" step="0.01" class="inline-input" value="${b.balance}" onchange="updateBankBal(${idx}, this.value)" /> <button class="btn btn-sm btn-danger" onclick="deleteBank(${idx})">✕</button> </div> </div>;
-txBankSelect.innerHTML += <option value="${b.id}">${b.name} (${fmt(b.balance)})</option>;
+const blList = document.getElementById('billList');
+blList.innerHTML = '';
+db.bills.forEach((b,i)=>{
+blList.innerHTML += <div class="row"><div class="r-main ${b.paid?'paid-txt':''}"><div class="r-title">${b.name}</div><div class="r-sub">Due: ${b.due}</div></div><div class="r-right"><span class="${b.paid?'paid-txt':''}" style="font-size:0.86rem;font-weight:600;">${php(b.amt)}</span><button type="button" class="${b.paid?'p-paid':'p-unpaid'}" data-bill="${i}">${b.paid?'PAID':'UNPAID'}</button><button type="button" class="btn btn-sm btn-del" data-delbill="${i}">✕</button></div></div>;
 });
-// Render Loans
-const loanContainer = document.getElementById('loanContainer');
-loanContainer.innerHTML = '';
-appData.loans.forEach((loan, lIdx) => {
-const rem = loan.schedule.filter(s => !s.paid).reduce((a, b) => a + Number(b.amount), 0);
-let rowsHtml = '';
-loan.schedule.forEach((s, sIdx) => {
-rowsHtml += <div class="row"> <div class="row-main ${s.paid ? 'paid-tag' : ''}"> <div class="row-title">${s.month}</div> </div> <div class="row-right"> <span class="${s.paid ? 'paid-tag' : ''}" style="font-weight:600;font-size:0.88rem;">${fmt(s.amount)}</span> <button class="${s.paid ? 'pill-paid' : 'pill-unpaid'}" onclick="toggleLoanPaid(${lIdx}, ${sIdx})"> ${s.paid ? 'PAID' : 'MARK PAID'} </button> </div> </div>;
-});
-loanContainer.innerHTML += <div class="card"> <div class="card-header"> <div> <div>${loan.name}</div> <div class="row-sub">${loan.dueNote}</div> </div> <div style="text-align:right;"> <div style="font-size:0.7rem;color:var(--muted);">REMAINING</div> <div class="val-red" style="font-size:0.95rem;">${fmt(rem)}</div> </div> </div> ${rowsHtml} </div>;
-});
-// Render Bills
-const billList = document.getElementById('billList');
-billList.innerHTML = '';
-appData.bills.forEach((bill, idx) => {
-billList.innerHTML += <div class="row"> <div class="row-main ${bill.paid ? 'paid-tag' : ''}"> <div class="row-title">${bill.name}</div> <div class="row-sub">Due: ${bill.due}</div> </div> <div class="row-right"> <span class="${bill.paid ? 'paid-tag' : ''}" style="font-weight:600;font-size:0.88rem;">${fmt(bill.amount)}</span> <button class="${bill.paid ? 'pill-paid' : 'pill-unpaid'}" onclick="toggleBillPaid(${idx})"> ${bill.paid ? 'PAID' : 'UNPAID'} </button> <button class="btn btn-sm btn-danger" onclick="deleteBill(${idx})">✕</button> </div> </div>;
-});
-// Render Transactions
-const txList = document.getElementById('txList');
-if (appData.transactions.length === 0) {
-txList.innerHTML = 'No daily entries logged yet.';
-} else {
-txList.innerHTML = '';
-appData.transactions.slice().reverse().forEach((t, revIdx) => {
-const realIdx = appData.transactions.length - 1 - revIdx;
-const isInc = t.type === 'income';
-txList.innerHTML += <div class="row"> <div class="row-main"> <div class="row-title">${t.desc}</div> <div class="row-sub">${t.date} • ${t.bankName}</div> </div> <div class="row-right"> <span class="${isInc ? 'val-green' : 'val-red'}" style="font-weight:700;font-size:0.88rem;"> ${isInc ? '+' : '-'}${fmt(t.amount)} </span> <button class="btn btn-sm btn-danger" onclick="deleteTx(${realIdx})">✕</button> </div> </div>;
+const tList = document.getElementById('txList');
+tList.innerHTML = db.tx.length ? '' : 'No entries yet.';
+db.tx.slice().reverse().forEach((t,r)=>{
+const idx = db.tx.length - 1 - r;
+const inc = t.type === 'income';
+tList.innerHTML += <div class="row"><div class="r-main"><div class="r-title">${t.desc}</div><div class="r-sub">${t.date} • ${t.bank}</div></div><div class="r-right"><span class="${inc?'c-green':'c-red'}" style="font-weight:700;font-size:0.86rem;">${inc?'+':'-'}${php(t.amt)}</span><button type="button" class="btn btn-sm btn-del" data-deltx="${idx}">✕</button></div></div>;
 });
 }
+document.addEventListener('click', e => {
+const t = e.target;
+if (t.classList.contains('tab')) {
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));
+t.classList.add('active');
+document.getElementById('sec-' + t.dataset.tab).classList.add('active');
 }
-function updateBankBal(idx, val) {
-appData.banks[idx].balance = parseFloat(val) || 0;
-saveData();
-}
-function addBank() {
+if (t.id === 'btnAddBank') {
 const name = document.getElementById('newBankName').value.trim();
-const bal = parseFloat(document.getElementById('newBankBal').value) || 0;
-if (!name) return alert('Enter a bank or goal name.');
-appData.banks.push({ id: 'b_' + Date.now(), name, balance: bal });
-document.getElementById('newBankName').value = '';
-document.getElementById('newBankBal').value = '';
-saveData();
+const bal = parseFloat(document.getElementById('newBankBal').value)||0;
+if(!name) return alert('Enter bank name');
+db.banks.push({id:'b_'+Date.now(),name,bal});
+document.getElementById('newBankName').value=''; document.getElementById('newBankBal').value='';
+save();
 }
-function deleteBank(idx) {
-if (confirm('Remove this account?')) {
-appData.banks.splice(idx, 1);
-saveData();
-}
-}
-function toggleLoanPaid(lIdx, sIdx) {
-appData.loans[lIdx].schedule[sIdx].paid = !appData.loans[lIdx].schedule[sIdx].paid;
-saveData();
-}
-function toggleBillPaid(idx) {
-appData.bills[idx].paid = !appData.bills[idx].paid;
-saveData();
-}
-function resetBillsPaid() {
-appData.bills.forEach(b => b.paid = false);
-saveData();
-}
-function addBill() {
+if (t.dataset.delbank !== undefined && confirm('Delete account?')) { db.banks.splice(t.dataset.delbank,1); save(); }
+if (t.dataset.loan !== undefined) { db.loans[t.dataset.loan].items[t.dataset.step].paid = !db.loans[t.dataset.loan].items[t.dataset.step].paid; save(); }
+if (t.dataset.bill !== undefined) { db.bills[t.dataset.bill].paid = !db.bills[t.dataset.bill].paid; save(); }
+if (t.dataset.delbill !== undefined && confirm('Delete bill?')) { db.bills.splice(t.dataset.delbill,1); save(); }
+if (t.id === 'btnResetBills') { db.bills.forEach(b=>b.paid=false); save(); }
+if (t.id === 'btnAddBill') {
 const name = document.getElementById('newBillName').value.trim();
-const amount = parseFloat(document.getElementById('newBillAmt').value) || 0;
-const due = document.getElementById('newBillDue').value.trim() || 'Monthly';
-if (!name || amount <= 0) return alert('Enter bill name and amount.');
-appData.bills.push({ id: 'bill_' + Date.now(), name, amount, due, paid: false });
-document.getElementById('newBillName').value = '';
-document.getElementById('newBillAmt').value = '';
-document.getElementById('newBillDue').value = '';
-saveData();
+const amt = parseFloat(document.getElementById('newBillAmt').value)||0;
+const due = document.getElementById('newBillDue').value.trim()||'Monthly';
+if(!name||amt<=0) return alert('Enter bill name and amount');
+db.bills.push({id:'bl_'+Date.now(),name,amt,due,paid:false});
+document.getElementById('newBillName').value=''; document.getElementById('newBillAmt').value=''; document.getElementById('newBillDue').value='';
+save();
 }
-function deleteBill(idx) {
-if (confirm('Delete this bill?')) {
-appData.bills.splice(idx, 1);
-saveData();
-}
-}
-function addTransaction() {
+if (t.id === 'btnAddTx') {
 const type = document.getElementById('txType').value;
-const amount = parseFloat(document.getElementById('txAmt').value);
+const amt = parseFloat(document.getElementById('txAmt').value);
 const desc = document.getElementById('txDesc').value.trim();
-const bankId = document.getElementById('txBank').value;
-const updateBank = document.getElementById('txUpdateBank').checked;
-if (!desc || !amount || amount <= 0) return alert('Enter a description and valid amount.');
-const bank = appData.banks.find(b => b.id === bankId);
-if (updateBank && bank) {
-bank.balance = type === 'income' ? Number(bank.balance) + amount : Number(bank.balance) - amount;
+const bid = document.getElementById('txBank').value;
+if(!desc||!amt||amt<=0) return alert('Enter note and valid amount');
+const bk = db.banks.find(x=>x.id===bid);
+if(document.getElementById('txSync').checked && bk) bk.bal = type==='income' ? Number(bk.bal)+amt : Number(bk.bal)-amt;
+db.tx.push({type,amt,desc,bank:bk?bk.name:'Cash',date:new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric'})});
+document.getElementById('txAmt').value=''; document.getElementById('txDesc').value='';
+save();
 }
-appData.transactions.push({
-id: 'tx_' + Date.now(),
-type,
-amount,
-desc,
-bankName: bank ? bank.name : 'Cash',
-date: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
-});
-document.getElementById('txAmt').value = '';
-document.getElementById('txDesc').value = '';
-saveData();
-}
-function deleteTx(idx) {
-appData.transactions.splice(idx, 1);
-saveData();
-}
-function exportData() {
+if (t.dataset.deltx !== undefined) { db.tx.splice(t.dataset.deltx,1); save(); }
+if (t.id === 'btnExport') {
 const box = document.getElementById('backupBox');
-box.value = JSON.stringify(appData);
-box.select();
+box.value = JSON.stringify(db); box.select();
 navigator.clipboard?.writeText(box.value);
-alert('Backup text generated and copied! Paste it in your Notes or Google Drive to keep a safe copy.');
+alert('Backup copied!');
 }
-function importData() {
-const raw = document.getElementById('backupBox').value.trim();
-if (!raw) return alert('Paste your saved backup JSON into the box first.');
+if (t.id === 'btnImport') {
 try {
-const parsed = JSON.parse(raw);
-if (!parsed.banks || !parsed.loans) throw new Error('Invalid format');
-appData = parsed;
-saveData();
-alert('Backup restored successfully!');
-} catch (e) {
-alert('Invalid backup code. Make sure you pasted the complete text.');
+const p = JSON.parse(document.getElementById('backupBox').value.trim());
+if(!p.banks) throw 0;
+db = p; save(); alert('Restored!');
+} catch(err) { alert('Invalid backup text'); }
 }
+if (t.id === 'btnReset' && confirm('Reset all data to original CSV?')) { db = JSON.parse(JSON.stringify(INIT)); save(); }
+});
+document.addEventListener('change', e => {
+if (e.target.dataset.bidx !== undefined) {
+db.banks[e.target.dataset.bidx].bal = parseFloat(e.target.value)||0;
+save();
 }
-function factoryReset() {
-if (confirm('Reset everything back to your original uploaded CSV numbers?')) {
-appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-saveData();
-}
-}
-renderAll();
-
-
+});
+render();
