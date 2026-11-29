@@ -36,7 +36,7 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
 </style>
 </head>
 <body>
-<header><h1>Finance Tracker</h1><span class="badge" id="badge">Ready v11</span></header>
+<header><h1>Finance Tracker</h1><span class="badge" id="badge">Ready v12</span></header>
 <div class="wrap">
   <div class="grid">
     <div class="box"><div class="lbl">Total Bank Funds</div><div class="val green" id="tBank">₱0.00</div></div>
@@ -76,7 +76,7 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
         <input type="number" id="incAmt" placeholder="Amount (₱)" step="0.01">
       </div>
       <div class="grid">
-        <input type="text" id="incNote" placeholder="Note / Month (e.g. Apol Dec)">
+        <input type="text" id="incNote" placeholder="Note (e.g. Apol Dec)">
         <select id="incBank"></select>
       </div>
       <button type="button" class="btn" style="width:100%" onclick="addInc()">+ Save Income</button>
@@ -132,40 +132,40 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
   </div>
 </div>
 <script>
-var KEY='ft_alexis_v11',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
+var KEY='ft_alexis_v12',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
 var db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.banks){var o=null;try{o=JSON.parse(localStorage.getItem('ft_alexis_v8'))}catch(e){}db=o&&o.banks?o:JSON.parse(JSON.stringify(DEF))}
-if(!Array.isArray(db.incNames))db.incNames=['Income 1','Income 2','Income 3'];if(!Array.isArray(db.incomes))db.incomes=[];
+if(!Array.isArray(db.incNames)||db.incNames.length<3)db.incNames=['Income 1','Income 2','Income 3'];if(!Array.isArray(db.incomes))db.incomes=[];
 function php(n){return'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function go(id){var t=document.querySelectorAll('.tab'),s=document.querySelectorAll('.sec');for(var i=0;i<t.length;i++)t[i].classList.remove('on');for(var j=0;j<s.length;j++)s[j].classList.remove('on');document.getElementById('tb-'+id).classList.add('on');document.getElementById('sc-'+id).classList.add('on')}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved ✓';setTimeout(function(){b.textContent='Ready v11'},1000);draw()}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved ✓';setTimeout(function(){b.textContent='Ready v12'},1000);draw()}
 function draw(){
-  var sb=0,sd=0,sbl=0,stx=0,i1=0,i2=0,i3=0;
-  for(var i=0;i<db.banks.length;i++)sb+=Number(db.banks[i].bal||0);
-  for(var l=0;l<db.loans.length;l++)for(var k=0;k<db.loans[l].items.length;k++)if(!db.loans[l].items[k].paid)sd+=Number(db.loans[l].items[k].amt||0);
-  for(var m=0;m<db.bills.length;m++)sbl+=Number(db.bills[m].amt||0);
-  for(var t=0;t<db.tx.length;t++)stx+=Number(db.tx[t].amt||0);
-  for(var c=0;c<db.incomes.length;c++){var x=db.incomes[c];if(x.src===0)i1+=Number(x.amt);else if(x.src===1)i2+=Number(x.amt);else i3+=Number(x.amt)}
-  document.getElementById('tBank').textContent=php(sb);document.getElementById('tInc').textContent=php(i1+i2+i3);document.getElementById('tDebt').textContent=php(sd);document.getElementById('tBill').textContent=php(sbl);document.getElementById('tTx').textContent=php(stx);
-  document.getElementById('lI1').textContent=db.incNames[0];document.getElementById('lI2').textContent=db.incNames[1];document.getElementById('lI3').textContent=db.incNames[2];
-  document.getElementById('vI1').textContent=php(i1);document.getElementById('vI2').textContent=php(i2);document.getElementById('vI3').textContent=php(i3);
-  document.getElementById('rn1').value=db.incNames[0];document.getElementById('rn2').value=db.incNames[1];document.getElementById('rn3').value=db.incNames[2];
-  document.getElementById('incSrc').innerHTML='<option value="0">'+db.incNames[0]+'</option><option value="1">'+db.incNames[1]+'</option><option value="2">'+db.incNames[2]+'</option>';
-  var bh='',sh='',ibh='<option value="-1">Record only (no bank)</option>';
-  for(var i=0;i<db.banks.length;i++){var b=db.banks[i];bh+='<div class="row"><div><b>'+b.name+'</b></div><div style="display:flex;gap:6px"><input type="number" step="0.01" class="num" value="'+b.bal+'" onchange="updBank('+i+',this.value)"><button type="button" class="btn btn-sm btn-red" onclick="delBank('+i+')">X</button></div></div>';sh+='<option value="'+i+'">'+b.name+' ('+php(b.bal)+')</option>';ibh+='<option value="'+i+'">Add to '+b.name+'</option>'}
-  document.getElementById('bankList').innerHTML=bh;document.getElementById('txBank').innerHTML=sh;document.getElementById('incBank').innerHTML=ibh;
-  var ih=db.incomes.length?'':'<div class="sub">No income logged yet.</div>';
-  for(var c=db.incomes.length-1;c>=0;c--){var ic=db.incomes[c];ih+='<div class="row"><div><b>'+(db.incNames[ic.src]||'Income')+(ic.note?' — '+ic.note:'')+'</b><div class="sub">'+ic.date+' • '+ic.bank+'</div></div><div style="display:flex;align-items:center;gap:6px"><b class="purple">+'+php(ic.amt)+'</b><button type="button" class="btn btn-sm btn-red" onclick="delInc('+c+')">X</button></div></div>'}
-  document.getElementById('incList').innerHTML=ih;
-  var lh='';
-  for(var l=0;l<db.loans.length;l++){var ln=db.loans[l],rem=0,rows='';for(var k=0;k<ln.items.length;k++){var it=ln.items[k];if(!it.paid)rem+=Number(it.amt);rows+='<div class="row"><div class="'+(it.paid?'paid':'')+'"><b>'+it.m+'</b></div><div style="display:flex;align-items:center;gap:8px"><span class="'+(it.paid?'paid':'')+'">'+php(it.amt)+'</span><button type="button" class="'+(it.paid?'pyes':'pno')+'" onclick="togLoan('+l+','+k+')">'+(it.paid?'PAID':'MARK PAID')+'</button></div></div>'}lh+='<div class="card"><div class="hd"><div><div>'+ln.name+'</div><div class="sub">'+ln.note+'</div></div><div style="text-align:right"><div class="sub">UNPAID</div><div class="red">'+php(rem)+'</div></div></div>'+rows+'</div>'}
-  document.getElementById('loanList').innerHTML=lh;
-  var blh='';
-  for(var m=0;m<db.bills.length;m++){var bl=db.bills[m];blh+='<div class="row"><div class="'+(bl.paid?'paid':'')+'"><b>'+bl.name+'</b><div class="sub">Due: '+bl.due+'</div></div><div style="display:flex;align-items:center;gap:6px"><span class="'+(bl.paid?'paid':'')+'">'+php(bl.amt)+'</span><button type="button" class="'+(bl.paid?'pyes':'pno')+'" onclick="togBill('+m+')">'+(bl.paid?'PAID':'UNPAID')+'</button><button type="button" class="btn btn-sm btn-red" onclick="delBill('+m+')">X</button></div></div>'}
-  document.getElementById('billList').innerHTML=blh;
-  var th=db.tx.length?'':'<div class="sub">No expenses logged yet.</div>';
-  for(var t=db.tx.length-1;t>=0;t--){var x=db.tx[t];th+='<div class="row"><div><b>'+x.desc+'</b><div class="sub">'+x.date+' • '+x.bank+'</div></div><div style="display:flex;align-items:center;gap:6px"><b class="red">-'+php(x.amt)+'</b><button type="button" class="btn btn-sm btn-red" onclick="delTx('+t+')">X</button></div></div>'}
-  document.getElementById('txList').innerHTML=th
+var sb=0,sd=0,sbl=0,stx=0,i1=0,i2=0,i3=0;
+for(var i=0;i<db.banks.length;i++)sb+=Number(db.banks[i].bal||0);
+for(var l=0;l<db.loans.length;l++)for(var k=0;k<db.loans[l].items.length;k++)if(!db.loans[l].items[k].paid)sd+=Number(db.loans[l].items[k].amt||0);
+for(var m=0;m<db.bills.length;m++)sbl+=Number(db.bills[m].amt||0);
+for(var t=0;t<db.tx.length;t++)stx+=Number(db.tx[t].amt||0);
+for(var c=0;c<db.incomes.length;c++){var x=db.incomes[c];if(x.src===0)i1+=Number(x.amt);else if(x.src===1)i2+=Number(x.amt);else i3+=Number(x.amt)}
+document.getElementById('tBank').textContent=php(sb);document.getElementById('tInc').textContent=php(i1+i2+i3);document.getElementById('tDebt').textContent=php(sd);document.getElementById('tBill').textContent=php(sbl);document.getElementById('tTx').textContent=php(stx);
+document.getElementById('lI1').textContent=db.incNames[0];document.getElementById('lI2').textContent=db.incNames[1];document.getElementById('lI3').textContent=db.incNames[2];
+document.getElementById('vI1').textContent=php(i1);document.getElementById('vI2').textContent=php(i2);document.getElementById('vI3').textContent=php(i3);
+document.getElementById('rn1').value=db.incNames[0];document.getElementById('rn2').value=db.incNames[1];document.getElementById('rn3').value=db.incNames[2];
+document.getElementById('incSrc').innerHTML=''+db.incNames[0]+''+db.incNames[1]+''+db.incNames[2]+'';
+var bh='',sh='',ibh='Record only (no bank)';
+for(var i=0;i<db.banks.length;i++){var b=db.banks[i];bh+=''+b.name+'X';sh+=''+b.name+' ('+php(b.bal)+')';ibh+='Add to '+b.name+''}
+document.getElementById('bankList').innerHTML=bh;document.getElementById('txBank').innerHTML=sh;document.getElementById('incBank').innerHTML=ibh;
+var ih=db.incomes.length?'':'No income logged yet.';
+for(var c=db.incomes.length-1;c>=0;c--){var ic=db.incomes[c];ih+=''+(db.incNames[ic.src]||'Income')+(ic.note?' — '+ic.note:'')+''+ic.date+' • '+ic.bank+'+'+php(ic.amt)+'X'}
+document.getElementById('incList').innerHTML=ih;
+var lh='';
+for(var l=0;l<db.loans.length;l++){var ln=db.loans[l],rem=0,rows='';for(var k=0;k<ln.items.length;k++){var it=ln.items[k];if(!it.paid)rem+=Number(it.amt);rows+=''+it.m+''+php(it.amt)+''+(it.paid?'PAID':'MARK PAID')+''}lh+=''+ln.name+''+ln.note+'UNPAID'+php(rem)+''+rows+''}
+document.getElementById('loanList').innerHTML=lh;
+var blh='';
+for(var m=0;m<db.bills.length;m++){var bl=db.bills[m];blh+=''+bl.name+'Due: '+bl.due+''+php(bl.amt)+''+(bl.paid?'PAID':'UNPAID')+'X'}
+document.getElementById('billList').innerHTML=blh;
+var th=db.tx.length?'':'No expenses logged yet.';
+for(var t=db.tx.length-1;t>=0;t--){var x=db.tx[t];th+=''+x.desc+''+x.date+' • '+x.bank+'-'+php(x.amt)+'X'}
+document.getElementById('txList').innerHTML=th
 }
 function updBank(i,v){db.banks[i].bal=parseFloat(v)||0;save()}
 function addBank(){var n=document.getElementById('nbName').value.trim(),b=parseFloat(document.getElementById('nbBal').value)||0;if(!n)return alert('Enter name');db.banks.push({id:'b'+Date.now(),name:n,bal:b});document.getElementById('nbName').value='';document.getElementById('nbBal').value='';save()}
@@ -182,10 +182,8 @@ function addTx(){var am=parseFloat(document.getElementById('txAmt').value),ds=do
 function delTx(t){db.tx.splice(t,1);save()}
 function expData(){document.getElementById('bakBox').value=JSON.stringify(db);alert('Backup generated in box below!')}
 function impData(){try{var p=JSON.parse(document.getElementById('bakBox').value);if(!p.banks)throw 0;db=p;save();alert('Restored!')}catch(e){alert('Invalid JSON')}}
-  function rstData(){if(confirm('Reset to original CSV?')){db=JSON.parse(JSON.stringify(DEF));save()}}
+function rstData(){if(confirm('Reset to original CSV?')){db=JSON.parse(JSON.stringify(DEF));save()}}
 draw();
-
-```html
-</script>
+  </script>
 </body>
 </html>
