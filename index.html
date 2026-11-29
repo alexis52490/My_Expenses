@@ -38,7 +38,7 @@
 
 <header>
   <h1>Finance Tracker</h1>
-  <span class="badge" id="badge">Saved v3</span>
+  <span class="badge" id="badge">Active v7</span>
 </header>
 
 <div class="wrap">
@@ -114,9 +114,8 @@
     </div>
   </div>
 </div>
-
 <script>
-var KEY = 'ft_alexis_v3';
+var KEY = 'ft_alexis_v7';
 var DEF = {
   banks: [
     {id:'b1',name:'GoTyme',bal:30254},
@@ -159,7 +158,9 @@ var DEF = {
   tx: []
 };
 
-var db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(DEF));
+var db = null;
+try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!db || !db.banks) { db = JSON.parse(JSON.stringify(DEF)); }
 
 function php(n) {
   return '₱' + Number(n || 0).toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -175,10 +176,10 @@ function go(id) {
 }
 
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(db));
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
   var b = document.getElementById('badge');
   b.textContent = 'Saved ✓';
-  setTimeout(function(){ b.textContent = 'Saved v3'; }, 1000);
+  setTimeout(function(){ b.textContent = 'Active v7'; }, 1000);
   draw();
 }
 
@@ -199,90 +200,99 @@ function draw() {
   document.getElementById('tTx').textContent = (stx >= 0 ? '+' : '') + php(stx);
 
   var bh = '', sh = '';
-for (var i = 0; i < db.banks.length; i++) {
-var b = db.banks[i];
-bh += '' +  + '' +
-'' +
-'X';
-sh += '' +  + ' (' + php(b.bal) + ')';
+  for (var i = 0; i < db.banks.length; i++) {
+    var b = db.banks[i];
+    bh += '<div class="row"><div><b>' + b.name + '</b></div><div style="display:flex;gap:6px;">' +
+          '<input type="number" step="0.01" class="num" value="' + b.bal + '" onchange="updBank(' + i + ',this.value)">' +
+          '<button type="button" class="btn btn-sm btn-red" onclick="delBank(' + i + ')">X</button></div></div>';
+    sh += '<option value="' + i + '">' + b.name + ' (' + php(b.bal) + ')</option>';
+  }
+  document.getElementById('bankList').innerHTML = bh;
+  document.getElementById('txBank').innerHTML = sh;
+
+  var lh = '';
+  for (var l = 0; l < db.loans.length; l++) {
+    var ln = db.loans[l], rem = 0, rows = '';
+    for (var k = 0; k < ln.items.length; k++) {
+      var it = ln.items[k];
+      if (!it.paid) rem += Number(it.amt);
+      rows += '<div class="row"><div class="' + (it.paid ? 'paid' : '') + '"><b>' + it.m + '</b></div>' +
+              '<div style="display:flex;align-items:center;gap:8px;"><span class="' + (it.paid ? 'paid' : '') + '">' + php(it.amt) + '</span>' +
+              '<button type="button" class="' + (it.paid ? 'p-yes' : 'p-no') + '" onclick="togLoan(' + l + ',' + k + ')">' + (it.paid ? 'PAID' : 'MARK PAID') + '</button></div></div>';
+    }
+    lh += '<div class="card"><div class="hd"><div><div>' + ln.name + '</div><div class="sub">' + ln.note + '</div></div>' +
+          '<div style="text-align:right;"><div class="sub">UNPAID</div><div class="red">' + php(rem) + '</div></div></div>' + rows + '</div>';
+  }
+  document.getElementById('loanList').innerHTML = lh;
+
+  var blh = '';
+  for (var m = 0; m < db.bills.length; m++) {
+    var bl = db.bills[m];
+    blh += '<div class="row"><div class="' + (bl.paid ? 'paid' : '') + '"><b>' + bl.name + '</b><div class="sub">Due: ' + bl.due + '</div></div>' +
+           '<div style="display:flex;align-items:center;gap:6px;"><span class="' + (bl.paid ? 'paid' : '') + '">' + php(bl.amt) + '</span>' +
+           '<button type="button" class="' + (bl.paid ? 'p-yes' : 'p-no') + '" onclick="togBill(' + m + ')">' + (bl.paid ? 'PAID' : 'UNPAID') + '</button>' +
+           '<button type="button" class="btn btn-sm btn-red" onclick="delBill(' + m + ')">X</button></div></div>';
+  }
+  document.getElementById('billList').innerHTML = blh;
+
+  var th = db.tx.length ? '' : '<div class="sub">No entries yet.</div>';
+  for (var t = db.tx.length - 1; t >= 0; t--) {
+    var x = db.tx[t];
+    th += '<div class="row"><div><b>' + x.desc + '</b><div class="sub">' + x.date + ' • ' + x.bank + '</div></div>' +
+          '<div style="display:flex;align-items:center;gap:6px;"><b class="' + (x.type === 'inc' ? 'green' : 'red') + '">' +
+          (x.type === 'inc' ? '+' : '-') + php(x.amt) + '</b><button type="button" class="btn btn-sm btn-red" onclick="delTx(' + t + ')">X</button></div></div>';
+  }
+  document.getElementById('txList').innerHTML = th;
 }
-document.getElementById('bankList').innerHTML = bh;
-document.getElementById('txBank').innerHTML = sh;
-var lh = '';
-for (var l = 0; l < db.loans.length; l++) {
-var ln = [l], rem = 0, rows = '';
-for (var k = 0; k < ln.items.length; k++) {
-var it = ln.items[k];
-if (!it.paid) rem += Number(it.amt);
-rows += '' + it.m + '' +
-'' + php(it.amt) + '' +
-'' + (it.paid ? 'PAID' : 'MARK PAID') + '';
-}
-lh += '' +  + '' + ln.note + '' +
-'UNPAID' + php(rem) + '' + rows + '';
-}
-document.getElementById('loanList').innerHTML = lh;
-var blh = '';
-for (var m = 0; m < db.bills.length; m++) {
-var bl = db.bills[m];
-blh += '' +  + 'Due: ' + bl.due + '' +
-'' + php(bl.amt) + '' +
-'' + (bl.paid ? 'PAID' : 'UNPAID') + '' +
-'X';
-}
-document.getElementById('billList').innerHTML = blh;
-var th = db.tx.length ? '' : 'No entries yet.';
-for (var t = db.tx.length - 1; t >= 0; t--) {
-var x = db.tx[t];
-th += '' + x.desc + '' +  + ' • ' +  + '' +
-'' +
-(x.type === 'inc' ? '+' : '-') + php(x.amt) + 'X';
-}
-document.getElementById('txList').innerHTML = th;
-}
+
 function updBank(i, v) { db.banks[i].bal = parseFloat(v) || 0; save(); }
 function addBank() {
-var n = document.getElementById('nbName').value.trim();
-var b = parseFloat(document.getElementById('nbBal').value) || 0;
-if (!n) return alert('Enter name');
-db.banks.push({id:'b'+Date.now(), name:n, bal:b});
-document.getElementById('nbName').value = ''; document.getElementById('nbBal').value = '';
-save();
+  var n = document.getElementById('nbName').value.trim();
+  var b = parseFloat(document.getElementById('nbBal').value) || 0;
+  if (!n) return alert('Enter name');
+  db.banks.push({id:'b'+Date.now(), name:n, bal:b});
+  document.getElementById('nbName').value = ''; document.getElementById('nbBal').value = '';
+  save();
 }
 function delBank(i) { if (confirm('Delete account?')) { db.banks.splice(i, 1); save(); } }
-function togLoan(l, k) { [l].items[k].paid = !db.loans[l].items[k].paid; save(); }
+function togLoan(l, k) { db.loans[l].items[k].paid = !db.loans[l].items[k].paid; save(); }
 function togBill(m) { db.bills[m].paid = !db.bills[m].paid; save(); }
 function resetBills() { for (var i = 0; i < db.bills.length; i++) db.bills[i].paid = false; save(); }
 function addBill() {
-var n = document.getElementById('blName').value.trim();
-var a = parseFloat(document.getElementById('blAmt').value) || 0;
-var d = document.getElementById('blDue').value.trim() || 'Monthly';
-if (!n || a <= 0) return alert('Enter bill name and amount');
-db.bills.push({name:n, amt:a, due:d, paid:false});
-document.getElementById('blName').value = ''; document.getElementById('blAmt').value = ''; document.getElementById('blDue').value = '';
-save();
+  var n = document.getElementById('blName').value.trim();
+  var a = parseFloat(document.getElementById('blAmt').value) || 0;
+  var d = document.getElementById('blDue').value.trim() || 'Monthly';
+  if (!n || a <= 0) return alert('Enter bill name and amount');
+  db.bills.push({name:n, amt:a, due:d, paid:false});
+  document.getElementById('blName').value = ''; document.getElementById('blAmt').value = ''; document.getElementById('blDue').value = '';
+  save();
 }
 function delBill(m) { if (confirm('Delete bill?')) { db.bills.splice(m, 1); save(); } }
 function addTx() {
-var tp = document.getElementById('txType').value;
-var am = parseFloat(document.getElementById('txAmt').value);
-var ds = document.getElementById('txDesc').value.trim();
-var bi = parseInt(document.getElementById('txBank').value, 10);
-if (!ds || !am || am <= 0) return alert('Enter note and amount');
-var bk = db.banks[bi];
-if (bk) bk.bal = tp === 'inc' ? Number(bk.bal) + am : Number(bk.bal) - am;
-db.tx.push({type:tp, amt:am, desc:ds, bank:bk ?  : 'Cash', date:new Date().toLocaleDateString('en-PH')});
-document.getElementById('txAmt').value = ''; document.getElementById('txDesc').value = '';
-save();
+  var tp = document.getElementById('txType').value;
+  var am = parseFloat(document.getElementById('txAmt').value);
+  var ds = document.getElementById('txDesc').value.trim();
+  var bi = parseInt(document.getElementById('txBank').value, 10);
+  if (!ds || !am || am <= 0) return alert('Enter note and amount');
+  var bk = db.banks[bi];
+  if (bk) bk.bal = tp === 'inc' ? Number(bk.bal) + am : Number(bk.bal) - am;
+  db.tx.push({type:tp, amt:am, desc:ds, bank:bk ? bk.name : 'Cash', date:new Date().toLocaleDateString('en-PH')});
+  document.getElementById('txAmt').value = ''; document.getElementById('txDesc').value = '';
+  save();
 }
 function delTx(t) { db.tx.splice(t, 1); save(); }
 function expData() { document.getElementById('bakBox').value = JSON.stringify(db); alert('Backup generated in box below!'); }
 function impData() {
-try {
-var p = JSON.parse(document.getElementById('bakBox').value);
-if (!p.banks) throw 0;
-db = p; save(); alert('Restored!');
-} catch (e) { alert('Invalid JSON'); }
+  try {
+    var p = JSON.parse(document.getElementById('bakBox').value);
+    if (!p.banks) throw 0;
+    db = p; save(); alert('Restored!');
+  } catch (e) { alert('Invalid JSON'); }
 }
 function rstData() { if (confirm('Reset to original CSV?')) { db = JSON.parse(JSON.stringify(DEF)); save(); } }
+
 draw();
+<\/script>
+</body>
+</html>
+  
