@@ -8,6 +8,8 @@
 body{margin:0;font-family:'Trebuchet MS',sans-serif;background-color:#ffd6e7;background-image:radial-gradient(#ff4d94 1px,transparent 1px),radial-gradient(#ff4d94 1px,#ffd6e7 1px);background-size:26px 26px;background-position:0 0,13px 13px;color:#1a0b12;padding-bottom:65px}
 header{background:linear-gradient(135deg,#1a0b12 0%,#3d1026 100%);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1a0b12}
 h1{margin:0;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:#ff85b3;text-shadow:2px 2px 0px #000}
+.hd-btns{display:flex;gap:6px;align-items:center}
+.snd-btn{font-size:11px;background:#fff0f6;color:#1a0b12;padding:4px 9px;border-radius:99px;font-weight:900;border:2px solid #ff4d94;cursor:pointer}
 .badge{font-size:11px;background:#ff4d94;color:#fff;padding:4px 10px;border-radius:99px;font-weight:900;border:2px solid #fff;box-shadow:2px 2px 0 #000}
 .checker{height:10px;background-image:linear-gradient(45deg,#1a0b12 25%,transparent 25%),linear-gradient(-45deg,#1a0b12 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1a0b12 75%),linear-gradient(-45deg,transparent 75%,#1a0b12 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0;background-color:#ff85b3;border-bottom:2px solid #1a0b12}
 .wrap{max-width:600px;margin:0 auto;padding:12px}
@@ -42,7 +44,13 @@ input,select,textarea{background:#ffffff;border:2px solid #1a0b12;color:#1a0b12;
 </style>
 </head>
 <body>
-<header><h1>💀🎀 Punk Stash</h1><span class="badge" id="badge">Pink Punk</span></header>
+<header>
+  <h1>💀🎀 Punk Stash</h1>
+  <div class="hd-btns">
+    <button type="button" class="snd-btn" id="sndBtn" onclick="togSnd()">🔊 ON</button>
+    <span class="badge" id="badge">Pink v19</span>
+  </div>
+</header>
 <div class="checker"></div>
 <div class="wrap">
   <div class="grid">
@@ -131,16 +139,10 @@ input,select,textarea{background:#ffffff;border:2px solid #1a0b12;color:#1a0b12;
     <div class="card">
       <div class="hd"><span>🎸 Monthly Bills (Auto-Deduct)</span><button type="button" class="btn btn-sm" onclick="resetBills()">Reset Month</button></div>
       <div id="billList"></div>
-      <div class="grid" style="margin-top:10px;margin-bottom:8px">
-        <input type="text" id="blName" placeholder="Bill Name">
-        <input type="number" id="blAmt" placeholder="Amount (₱)" step="0.01">
-      </div>
-      <div class="grid" style="margin-bottom:0">
-        <input type="text" id="blDue" placeholder="Due (e.g. 15th)">
-        <script>
-var KEY='ft_alexis_v18',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],deductBills:true,deductTx:true,deductLoans:false,bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
+      <script>
+var KEY='ft_alexis_v19',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],deductBills:true,deductTx:true,deductLoans:false,snd:true,bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
 var db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!db||!db.banks){var o=null;try{o=JSON.parse(localStorage.getItem('ft_alexis_v17')||localStorage.getItem('ft_alexis_v16')||localStorage.getItem('ft_alexis_v8'))}catch(e){}db=o&&o.banks?o:JSON.parse(JSON.stringify(DEF))}
+if(!db||!db.banks){var o=null;try{o=JSON.parse(localStorage.getItem('ft_alexis_v18')||localStorage.getItem('ft_alexis_v17')||localStorage.getItem('ft_alexis_v8'))}catch(e){}db=o&&o.banks?o:JSON.parse(JSON.stringify(DEF))}
 if(!Array.isArray(db.loans)||db.loans.length===0)db.loans=JSON.parse(JSON.stringify(DEF.loans));
 if(!Array.isArray(db.bills))db.bills=JSON.parse(JSON.stringify(DEF.bills));
 if(!Array.isArray(db.incNames)||db.incNames.length<3)db.incNames=['Income 1','Income 2','Income 3'];
@@ -149,10 +151,36 @@ if(!Array.isArray(db.tx))db.tx=[];
 if(typeof db.deductBills!=='boolean')db.deductBills=true;
 if(typeof db.deductTx!=='boolean')db.deductTx=true;
 if(typeof db.deductLoans!=='boolean')db.deductLoans=false;
+if(typeof db.snd!=='boolean')db.snd=true;
+
+var actx=null;
+function beep(type){
+  if(!db.snd)return;
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C)return;
+    if(!actx)actx=new C();
+    if(actx.state==='suspended')actx.resume();
+    var now=actx.currentTime;
+    function tone(f,t,d,w,v){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type=w||'triangle';o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(v||0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);
+      o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d);
+    }
+    if(type==='cash'){tone(587.33,now,0.12,'sine',0.2);tone(880,now+0.09,0.22,'sine',0.22);}
+    else if(type==='paid'){tone(329.63,now,0.1,'sawtooth',0.14);tone(440,now+0.08,0.1,'sawtooth',0.14);tone(659.25,now+0.16,0.24,'triangle',0.2);}
+    else if(type==='spend'){tone(240,now,0.12,'triangle',0.18);tone(165,now+0.08,0.16,'triangle',0.18);}
+    else{tone(520,now,0.06,'sine',0.1);}
+  }catch(e){}
+}
+function togSnd(){db.snd=!db.snd;if(db.snd)beep('cash');save();}
+
 function php(n){return'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function go(id){var t=document.querySelectorAll('.tab'),s=document.querySelectorAll('.sec');for(var i=0;i<t.length;i++)t[i].classList.remove('on');for(var j=0;j<s.length;j++)s[j].classList.remove('on');document.getElementById('tb-'+id).classList.add('on');document.getElementById('sc-'+id).classList.add('on')}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved 💀';setTimeout(function(){b.textContent='Pink v18'},1000);draw()}
+function go(id){beep('tap');var t=document.querySelectorAll('.tab'),s=document.querySelectorAll('.sec');for(var i=0;i<t.length;i++)t[i].classList.remove('on');for(var j=0;j<s.length;j++)s[j].classList.remove('on');document.getElementById('tb-'+id).classList.add('on');document.getElementById('sc-'+id).classList.add('on')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved 💀';setTimeout(function(){b.textContent='Pink v19'},1000);draw()}
 function draw(){
+  document.getElementById('sndBtn').textContent=db.snd?'🔊 ON':'🔇 OFF';
   var sb=0,sd=0,sblUnpaid=0,sblPaid=0,slnPaid=0,stx=0,i1=0,i2=0,i3=0;
   for(var i=0;i<db.banks.length;i++)sb+=Number(db.banks[i].bal||0);
   for(var l=0;l<db.loans.length;l++)for(var k=0;k<db.loans[l].items.length;k++){var it=db.loans[l].items[k];if(!it.paid)sd+=Number(it.amt||0);else slnPaid+=Number(it.amt||0)}
@@ -162,7 +190,7 @@ function draw(){
   var gross=i1+i2+i3,ded=(db.deductBills?sblPaid:0)+(db.deductTx?stx:0)+(db.deductLoans?slnPaid:0),net=gross-ded;
   document.getElementById('tBank').textContent=php(sb);document.getElementById('tInc').textContent=php(net);document.getElementById('tIncSub').textContent='Gross: '+php(gross)+' (-'+php(ded)+')';document.getElementById('tDebt').textContent=php(sd);document.getElementById('tTxTop').textContent=php(stx);document.getElementById('tBillSub').textContent='Unpaid Bills: '+php(sblUnpaid);document.getElementById('tTx').textContent=php(stx);
   document.getElementById('optBill').checked=db.deductBills;document.getElementById('optTx').checked=db.deductTx;document.getElementById('optLoan').checked=db.deductLoans;
-  var n0=db.incNames[0]||'Income 1',n1=db.incNames[1]||'Income 2',n2=db.incNames[2]||'Income 3';
+  var n0=db.incNames||'Income 1',n1=db.incNames||'Income 2',n2=db.incNames||'Income 3';
   document.getElementById('lI1').textContent='🎀 '+n0;document.getElementById('lI2').textContent='🎀 '+n1;document.getElementById('lI3').textContent='🎀 '+n2;
   document.getElementById('vI1').textContent=php(i1);document.getElementById('vI2').textContent=php(i2);document.getElementById('vI3').textContent=php(i3);
   document.getElementById('rn1').value=n0;document.getElementById('rn2').value=n1;document.getElementById('rn3').value=n2;
@@ -183,26 +211,26 @@ function draw(){
   for(var t=db.tx.length-1;t>=0;t--){var x=db.tx[t];th+='<div class="row"><div><b>🖤 '+x.desc+'</b><div class="sub">'+x.date+' • '+x.bank+'</div></div><div style="display:flex;align-items:center;gap:6px"><b class="red">-'+php(x.amt)+'</b><button type="button" class="btn btn-sm btn-red" onclick="delTx('+t+')">X</button></div></div>'}
   document.getElementById('txList').innerHTML=th
 }
-function togOpt(){db.deductBills=document.getElementById('optBill').checked;db.deductTx=document.getElementById('optTx').checked;db.deductLoans=document.getElementById('optLoan').checked;save()}
-function setTag(txt){var el=document.getElementById('txDesc');el.value=txt;document.getElementById('txAmt').focus()}
-function updBank(i,v){db.banks[i].bal=parseFloat(v)||0;save()}
-function addBank(){var n=document.getElementById('nbName').value.trim(),b=parseFloat(document.getElementById('nbBal').value)||0;if(!n)return alert('Enter name');db.banks.push({id:'b'+Date.now(),name:n,bal:b});document.getElementById('nbName').value='';document.getElementById('nbBal').value='';save()}
-function delBank(i){if(confirm('Delete account?')){db.banks.splice(i,1);save()}}
-function addInc(){var s=parseInt(document.getElementById('incSrc').value,10),a=parseFloat(document.getElementById('incAmt').value),nt=document.getElementById('incNote').value.trim(),bi=parseInt(document.getElementById('incBank').value,10);if(!a||a<=0)return alert('Enter valid amount');var bkName='Record only';if(bi>=0&&db.banks[bi]){db.banks[bi].bal=Number(db.banks[bi].bal)+a;bkName=db.banks[bi].name}db.incomes.push({src:s,amt:a,note:nt,bank:bkName,date:new Date().toLocaleDateString('en-PH')});document.getElementById('incAmt').value='';document.getElementById('incNote').value='';save()}
-function delInc(c){db.incomes.splice(c,1);save()}
-function saveNames(){db.incNames=[document.getElementById('rn1').value.trim()||'Income 1',document.getElementById('rn2').value.trim()||'Income 2',document.getElementById('rn3').value.trim()||'Income 3'];save()}
-function togLoan(l,k){db.loans[l].items[k].paid=!db.loans[l].items[k].paid;save()}
-function togBill(m){db.bills[m].paid=!db.bills[m].paid;save()}
-     function resetBills(){for(var i=0;i<db.bills.length;i++)db.bills[i].paid=false;save()}
-function addBill(){var n=document.getElementById('blName').value.trim(),a=parseFloat(document.getElementById('blAmt').value)||0,d=document.getElementById('blDue').value.trim()||'Monthly';if(!n||a<=0)return alert('Enter bill name and amount');db.bills.push({name:n,amt:a,due:d,paid:false});document.getElementById('blName').value='';document.getElementById('blAmt').value='';document.getElementById('blDue').value='';save()}
-function delBill(m){if(confirm('Delete bill?')){db.bills.splice(m,1);save()}}
-function addTx(){var am=parseFloat(document.getElementById('txAmt').value),ds=document.getElementById('txDesc').value.trim(),bi=parseInt(document.getElementById('txBank').value,10);if(!ds||!am||am<=0)return alert('Enter note and amount');var bkName='Cash / Earnings';if(bi>=0&&db.banks[bi]){db.banks[bi].bal=Number(db.banks[bi].bal)-am;bkName=db.banks[bi].name}db.tx.push({amt:am,desc:ds,bank:bkName,date:new Date().toLocaleDateString('en-PH')});document.getElementById('txAmt').value='';document.getElementById('txDesc').value='';save()}
-function delTx(t){db.tx.splice(t,1);save()}
-function clearTx(){if(confirm('Clear all daily spending entries?')){db.tx=[];save()}}
-function expData(){document.getElementById('bakBox').value=JSON.stringify(db);alert('Backup generated in box below!')}
-function impData(){try{var p=JSON.parse(document.getElementById('bakBox').value);if(!p.banks)throw 0;db=p;save();alert('Restored!')}catch(e){alert('Invalid JSON')}}
-function rstData(){if(confirm('Reset to original CSV?')){db=JSON.parse(JSON.stringify(DEF));save()}}
-draw();                                                                                           
-          </script>
+function togOpt(){beep('tap');db.deductBills=document.getElementById('optBill').checked;db.deductTx=document.getElementById('optTx').checked;db.deductLoans=document.getElementById('optLoan').checked;save()}
+function setTag(txt){beep('tap');var el=document.getElementById('txDesc');el.value=txt;document.getElementById('txAmt').focus()}
+function updBank(i,v){beep('cash');db.banks[i].bal=parseFloat(v)||0;save()}
+function addBank(){var n=document.getElementById('nbName').value.trim(),b=parseFloat(document.getElementById('nbBal').value)||0;if(!n)return alert('Enter name');beep('cash');db.banks.push({id:'b'+Date.now(),name:n,bal:b});document.getElementById('nbName').value='';document.getElementById('nbBal').value='';save()}
+function delBank(i){if(confirm('Delete account?')){beep('spend');db.banks.splice(i,1);save()}}
+function addInc(){var s=parseInt(document.getElementById('incSrc').value,10),a=parseFloat(document.getElementById('incAmt').value),nt=document.getElementById('incNote').value.trim(),bi=parseInt(document.getElementById('incBank').value,10);if(!a||a<=0)return alert('Enter valid amount');beep('cash');var bkName='Record only';if(bi>=0&&db.banks[bi]){db.banks[bi].bal=Number(db.banks[bi].bal)+a;bkName=db.banks[bi].name}db.incomes.push({src:s,amt:a,note:nt,bank:bkName,date:new Date().toLocaleDateString('en-PH')});document.getElementById('incAmt').value='';document.getElementById('incNote').value='';save()}
+function delInc(c){beep('spend');db.incomes.splice(c,1);save()}
+function saveNames(){beep('tap');db.incNames=[document.getElementById('rn1').value.trim()||'Income 1',document.getElementById('rn2').value.trim()||'Income 2',document.getElementById('rn3').value.trim()||'Income 3'];save()}
+function togLoan(l,k){db.loans[l].items[k].paid=!db.loans[l].items[k].paid;beep(db.loans[l].items[k].paid?'paid':'spend');save()}
+function togBill(m){db.bills[m].paid=!db.bills[m].paid;beep(db.bills[m].paid?'paid':'spend');save()}
+function resetBills(){beep('tap');for(var i=0;i<db.bills.length;i++)db.bills[i].paid=false;save()}
+function addBill(){var n=document.getElementById('blName').value.trim(),a=parseFloat(document.getElementById('blAmt').value)||0,d=document.getElementById('blDue').value.trim()||'Monthly';if(!n||a<=0)return alert('Enter bill name and amount');beep('tap');db.bills.push({name:n,amt:a,due:d,paid:false});document.getElementById('blName').value='';document.getElementById('blAmt').value='';document.getElementById('blDue').value='';save()}
+function delBill(m){if(confirm('Delete bill?')){beep('spend');db.bills.splice(m,1);save()}}
+function addTx(){var am=parseFloat(document.getElementById('txAmt').value),ds=document.getElementById('txDesc').value.trim(),bi=parseInt(document.getElementById('txBank').value,10);if(!ds||!am||am<=0)return alert('Enter note and amount');beep('spend');var bkName='Cash / Earnings';if(bi>=0&&db.banks[bi]){db.banks[bi].bal=Number(db.banks[bi].bal)-am;bkName=db.banks[bi].name}db.tx.push({amt:am,desc:ds,bank:bkName,date:new Date().toLocaleDateString('en-PH')});document.getElementById('txAmt').value='';document.getElementById('txDesc').value='';save()}
+function delTx(t){beep('tap');db.tx.splice(t,1);save()}
+function clearTx(){if(confirm('Clear all daily spending entries?')){beep('spend');db.tx=[];save()}}
+function expData(){beep('tap');document.getElementById('bakBox').value=JSON.stringify(db);alert('Backup generated in box below!')}
+function impData(){try{var p=JSON.parse(document.getElementById('bakBox').value);if(!p.banks)throw 0;beep('cash');db=p;save();alert('Restored!')}catch(e){alert('Invalid JSON')}}
+function rstData(){if(confirm('Reset to original CSV?')){beep('spend');db=JSON.parse(JSON.stringify(DEF));save()}}
+draw();
+        </script>
 </body>
 </html>
