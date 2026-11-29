@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+7<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -199,3 +199,252 @@
       { id: 'b5', name: 'UnionBank', balance: 500.00 },
       { id: 'b6', name: 'MariBank', balance: 0.00 },
       { id: 'b7', name: 'VYBE', balance: 0.00 },
+{ id: 'b8', name: 'GCash', balance: 0.00 }
+],
+bills: [
+{ id: 'bill1', name: 'Electric', amount: 4000.00, due: '3rd of the month', paid: false },
+{ id: 'bill2', name: 'Water', amount: 500.00, due: '23rd of the month', paid: false },
+{ id: 'bill3', name: 'Internet', amount: 1250.00, due: '27th of the month', paid: false }
+],
+loans: [
+{
+id: 'l_cimb',
+name: 'CIMB Loan (18 Payments)',
+dueNote: 'Monthly Schedule',
+schedule: [
+'DEC','JAN','FEB','MAR','APRIL','MAY','JUN','JUL','AUG',
+'SEPT','OCT','NOV','DEC (Yr2)','JAN (Yr2)','FEB (Yr2)','MAR (Yr2)'
+].map((m, i) => ({ id: 'cimb_' + i, month: m, amount: 5000.00, paid: false }))
+},
+{
+id: 'l_shopee',
+name: 'Shopee Loan (4 Payments)',
+dueNote: 'Monthly Installment',
+schedule: [
+{ id: 'sp_1', month: 'DEC', amount: 4501.59, paid: false },
+{ id: 'sp_2', month: 'JAN', amount: 3487.41, paid: false },
+{ id: 'sp_3', month: 'FEB', amount: 2410.41, paid: false },
+{ id: 'sp_4', month: 'MAR', amount: 1599.57, paid: false }
+]
+},
+{
+id: 'l_school',
+name: 'School Tuition / Fee',
+dueNote: 'Due every 10th of the month',
+schedule: [
+{ id: 'sc_1', month: 'DEC', amount: 2000.00, paid: false },
+{ id: 'sc_2', month: 'JAN', amount: 2000.00, paid: false },
+{ id: 'sc_3', month: 'FEB', amount: 2000.00, paid: false },
+{ id: 'sc_4', month: 'MAR', amount: 2000.00, paid: false },
+{ id: 'sc_5', month: 'APRIL', amount: 2000.00, paid: false }
+]
+},
+{
+id: 'l_gcredit',
+name: 'GCredit (Total Ref: ₱6,271.07)',
+dueNote: 'Due every 4th of the month',
+schedule: [
+{ id: 'gc_1', month: 'DEC', amount: 1000.00, paid: true },
+{ id: 'gc_2', month: 'JAN', amount: 1000.00, paid: false },
+{ id: 'gc_3', month: 'FEB', amount: 1000.00, paid: false },
+{ id: 'gc_4', month: 'MAR', amount: 1000.00, paid: false },
+{ id: 'gc_5', month: 'APR', amount: 1000.00, paid: false },
+{ id: 'gc_6', month: 'MAY', amount: 1000.00, paid: false }
+]
+},
+{
+id: 'l_mari',
+name: 'MariBank Loan',
+dueNote: 'Due every 11th of the month',
+schedule: [
+{ id: 'mr_1', month: 'DEC', amount: 5367.50, paid: true },
+{ id: 'mr_2', month: 'JAN', amount: 5367.50, paid: false },
+{ id: 'mr_3', month: 'FEB', amount: 5367.50, paid: false }
+]
+}
+],
+transactions: []
+};
+let appData = loadData();
+function loadData() {
+try {
+const saved = localStorage.getItem(STORAGE_KEY);
+return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+} catch (e) {
+return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+}
+function saveData() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+const badge = document.getElementById('saveStatus');
+badge.textContent = 'Saved ✓';
+setTimeout(() => { badge.textContent = 'Saved Locally'; }, 1200);
+renderAll();
+}
+function fmt(num) {
+return '₱' + Number(num || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function switchTab(tabId, btn) {
+document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+document.getElementById('tab-' + tabId).classList.add('active');
+btn.classList.add('active');
+}
+function renderAll() {
+// Summary Totals
+const totalBank = appData.banks.reduce((sum, b) => sum + Number(b.balance || 0), 0);
+let totalDebt = 0;
+appData.loans.forEach(loan => {
+loan.schedule.forEach(item => {
+if (!item.paid) totalDebt += Number(item.amount || 0);
+});
+});
+const totalBills = appData.bills.reduce((sum, b) => sum + Number(b.amount || 0), 0);
+const netTx = appData.transactions.reduce((sum, t) => t.type === 'income' ? sum + t.amount : sum - t.amount, 0);
+document.getElementById('totalBank').textContent = fmt(totalBank);
+document.getElementById('totalDebt').textContent = fmt(totalDebt);
+document.getElementById('totalBills').textContent = fmt(totalBills);
+document.getElementById('netTx').textContent = (netTx >= 0 ? '+' : '') + fmt(netTx);
+// Render Banks
+const bankList = document.getElementById('bankList');
+const txBankSelect = document.getElementById('txBank');
+bankList.innerHTML = '';
+txBankSelect.innerHTML = '';
+appData.banks.forEach((b, idx) => {
+bankList.innerHTML += <div class="row"> <div class="row-main"> <div class="row-title">${b.name}</div> </div> <div class="row-right"> <input type="number" step="0.01" class="inline-input" value="${b.balance}" onchange="updateBankBal(${idx}, this.value)" /> <button class="btn btn-sm btn-danger" onclick="deleteBank(${idx})">✕</button> </div> </div>;
+txBankSelect.innerHTML += <option value="${b.id}">${b.name} (${fmt(b.balance)})</option>;
+});
+// Render Loans
+const loanContainer = document.getElementById('loanContainer');
+loanContainer.innerHTML = '';
+appData.loans.forEach((loan, lIdx) => {
+const rem = loan.schedule.filter(s => !s.paid).reduce((a, b) => a + Number(b.amount), 0);
+let rowsHtml = '';
+loan.schedule.forEach((s, sIdx) => {
+rowsHtml += <div class="row"> <div class="row-main ${s.paid ? 'paid-tag' : ''}"> <div class="row-title">${s.month}</div> </div> <div class="row-right"> <span class="${s.paid ? 'paid-tag' : ''}" style="font-weight:600;font-size:0.88rem;">${fmt(s.amount)}</span> <button class="${s.paid ? 'pill-paid' : 'pill-unpaid'}" onclick="toggleLoanPaid(${lIdx}, ${sIdx})"> ${s.paid ? 'PAID' : 'MARK PAID'} </button> </div> </div>;
+});
+loanContainer.innerHTML += <div class="card"> <div class="card-header"> <div> <div>${loan.name}</div> <div class="row-sub">${loan.dueNote}</div> </div> <div style="text-align:right;"> <div style="font-size:0.7rem;color:var(--muted);">REMAINING</div> <div class="val-red" style="font-size:0.95rem;">${fmt(rem)}</div> </div> </div> ${rowsHtml} </div>;
+});
+// Render Bills
+const billList = document.getElementById('billList');
+billList.innerHTML = '';
+appData.bills.forEach((bill, idx) => {
+billList.innerHTML += <div class="row"> <div class="row-main ${bill.paid ? 'paid-tag' : ''}"> <div class="row-title">${bill.name}</div> <div class="row-sub">Due: ${bill.due}</div> </div> <div class="row-right"> <span class="${bill.paid ? 'paid-tag' : ''}" style="font-weight:600;font-size:0.88rem;">${fmt(bill.amount)}</span> <button class="${bill.paid ? 'pill-paid' : 'pill-unpaid'}" onclick="toggleBillPaid(${idx})"> ${bill.paid ? 'PAID' : 'UNPAID'} </button> <button class="btn btn-sm btn-danger" onclick="deleteBill(${idx})">✕</button> </div> </div>;
+});
+// Render Transactions
+const txList = document.getElementById('txList');
+if (appData.transactions.length === 0) {
+txList.innerHTML = 'No daily entries logged yet.';
+} else {
+txList.innerHTML = '';
+appData.transactions.slice().reverse().forEach((t, revIdx) => {
+const realIdx = appData.transactions.length - 1 - revIdx;
+const isInc = t.type === 'income';
+txList.innerHTML += <div class="row"> <div class="row-main"> <div class="row-title">${t.desc}</div> <div class="row-sub">${t.date} • ${t.bankName}</div> </div> <div class="row-right"> <span class="${isInc ? 'val-green' : 'val-red'}" style="font-weight:700;font-size:0.88rem;"> ${isInc ? '+' : '-'}${fmt(t.amount)} </span> <button class="btn btn-sm btn-danger" onclick="deleteTx(${realIdx})">✕</button> </div> </div>;
+});
+}
+}
+function updateBankBal(idx, val) {
+appData.banks[idx].balance = parseFloat(val) || 0;
+saveData();
+}
+function addBank() {
+const name = document.getElementById('newBankName').value.trim();
+const bal = parseFloat(document.getElementById('newBankBal').value) || 0;
+if (!name) return alert('Enter a bank or goal name.');
+appData.banks.push({ id: 'b_' + Date.now(), name, balance: bal });
+document.getElementById('newBankName').value = '';
+document.getElementById('newBankBal').value = '';
+saveData();
+}
+function deleteBank(idx) {
+if (confirm('Remove this account?')) {
+appData.banks.splice(idx, 1);
+saveData();
+}
+}
+function toggleLoanPaid(lIdx, sIdx) {
+appData.loans[lIdx].schedule[sIdx].paid = !appData.loans[lIdx].schedule[sIdx].paid;
+saveData();
+}
+function toggleBillPaid(idx) {
+appData.bills[idx].paid = !appData.bills[idx].paid;
+saveData();
+}
+function resetBillsPaid() {
+appData.bills.forEach(b => b.paid = false);
+saveData();
+}
+function addBill() {
+const name = document.getElementById('newBillName').value.trim();
+const amount = parseFloat(document.getElementById('newBillAmt').value) || 0;
+const due = document.getElementById('newBillDue').value.trim() || 'Monthly';
+if (!name || amount <= 0) return alert('Enter bill name and amount.');
+appData.bills.push({ id: 'bill_' + Date.now(), name, amount, due, paid: false });
+document.getElementById('newBillName').value = '';
+document.getElementById('newBillAmt').value = '';
+document.getElementById('newBillDue').value = '';
+saveData();
+}
+function deleteBill(idx) {
+if (confirm('Delete this bill?')) {
+appData.bills.splice(idx, 1);
+saveData();
+}
+}
+function addTransaction() {
+const type = document.getElementById('txType').value;
+const amount = parseFloat(document.getElementById('txAmt').value);
+const desc = document.getElementById('txDesc').value.trim();
+const bankId = document.getElementById('txBank').value;
+const updateBank = document.getElementById('txUpdateBank').checked;
+if (!desc || !amount || amount <= 0) return alert('Enter a description and valid amount.');
+const bank = appData.banks.find(b => b.id === bankId);
+if (updateBank && bank) {
+bank.balance = type === 'income' ? Number(bank.balance) + amount : Number(bank.balance) - amount;
+}
+appData.transactions.push({
+id: 'tx_' + Date.now(),
+type,
+amount,
+desc,
+bankName: bank ? bank.name : 'Cash',
+date: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
+});
+document.getElementById('txAmt').value = '';
+document.getElementById('txDesc').value = '';
+saveData();
+}
+function deleteTx(idx) {
+appData.transactions.splice(idx, 1);
+saveData();
+}
+function exportData() {
+const box = document.getElementById('backupBox');
+box.value = JSON.stringify(appData);
+box.select();
+navigator.clipboard?.writeText(box.value);
+alert('Backup text generated and copied! Paste it in your Notes or Google Drive to keep a safe copy.');
+}
+function importData() {
+const raw = document.getElementById('backupBox').value.trim();
+if (!raw) return alert('Paste your saved backup JSON into the box first.');
+try {
+const parsed = JSON.parse(raw);
+if (!parsed.banks || !parsed.loans) throw new Error('Invalid format');
+appData = parsed;
+saveData();
+alert('Backup restored successfully!');
+} catch (e) {
+alert('Invalid backup code. Make sure you pasted the complete text.');
+}
+}
+function factoryReset() {
+if (confirm('Reset everything back to your original uploaded CSV numbers?')) {
+appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+saveData();
+}
+}
+renderAll();
+
+
