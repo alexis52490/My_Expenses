@@ -3,64 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finance Tracker</title>
+<title>Punk Finance Tracker 💀</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0f172a;color:#f8fafc;padding-bottom:60px}
-header{background:#1e293b;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155}
-h1{margin:0;font-size:18px}
-.badge{font-size:11px;background:#14532d;color:#4ade80;padding:4px 8px;border-radius:12px}
+body{margin:0;font-family:'Trebuchet MS',sans-serif;background-color:#ffd6e7;background-image:radial-gradient(#ff4d94 1px,transparent 1px),radial-gradient(#ff4d94 1px,#ffd6e7 1px);background-size:26px 26px;background-position:0 0,13px 13px;color:#1a0b12;padding-bottom:65px}
+header{background:linear-gradient(135deg,#1a0b12 0%,#3d1026 100%);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1a0b12}
+h1{margin:0;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:#ff85b3;text-shadow:2px 2px 0px #000}
+.badge{font-size:11px;background:#ff4d94;color:#fff;padding:4px 10px;border-radius:99px;font-weight:900;border:2px solid #fff;box-shadow:2px 2px 0 #000}
+.checker{height:10px;background-image:linear-gradient(45deg,#1a0b12 25%,transparent 25%),linear-gradient(-45deg,#1a0b12 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1a0b12 75%),linear-gradient(-45deg,transparent 75%,#1a0b12 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0;background-color:#ff85b3;border-bottom:2px solid #1a0b12}
 .wrap{max-width:600px;margin:0 auto;padding:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
-.box{background:#1e293b;padding:10px;border-radius:10px;border:1px solid #334155}
-.lbl{font-size:11px;color:#94a3b8;text-transform:uppercase}
-.val{font-size:15px;font-weight:bold;margin-top:4px}
-.green{color:#4ade80}.red{color:#f87171}.amber{color:#fbbf24}.purple{color:#c084fc}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
-.tab{background:#1e293b;color:#94a3b8;border:1px solid #334155;padding:8px 13px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
-.tab.on{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
+.box{background:#fff0f6;padding:10px;border-radius:12px;border:2.5px solid #1a0b12;box-shadow:3px 3px 0px #1a0b12}
+.lbl{font-size:10px;color:#801b49;text-transform:uppercase;font-weight:900;letter-spacing:0.6px}
+.val{font-size:15px;font-weight:900;margin-top:4px}
+.sub-val{font-size:10px;color:#7a3b58;margin-top:2px;font-weight:700}
+.green{color:#0b7a5c}.red{color:#d90429}.amber{color:#b56500}.purple{color:#c9186b}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:6px}
+.tab{background:#fff0f6;color:#1a0b12;border:2px solid #1a0b12;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap;text-transform:uppercase;box-shadow:2px 2px 0 #1a0b12}
+.tab.on{background:#1a0b12;color:#ff85b3;border-color:#1a0b12;box-shadow:2px 2px 0 #ff4d94}
 .sec{display:none}.sec.on{display:block}
-.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:10px}
-.hd{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px;margin-bottom:8px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #334155;gap:6px}
+.card{background:#fff0f6;border:2.5px solid #1a0b12;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:4px 4px 0px #1a0b12}
+.hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14px;margin-bottom:8px;color:#1a0b12;text-transform:uppercase;letter-spacing:0.5px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1.5px dashed #ff85b3;gap:6px}
 .row:last-child{border-bottom:none}
-.sub{font-size:12px;color:#94a3b8}
-input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;padding:8px;border-radius:6px;font-size:14px;width:100%;box-sizing:border-box}
-.num{width:105px;text-align:right;font-weight:bold}
-.btn{background:#38bdf8;color:#0f172a;border:none;padding:9px 12px;border-radius:6px;font-weight:bold;font-size:13px}
-.btn-sm{padding:5px 8px;font-size:12px}
-.btn-red{background:#7f1d1d;color:#fca5a5;border:none}
-.paid{text-decoration:line-through;opacity:.5}
-.pyes{background:#14532d;color:#4ade80;border:1px solid #22c55e;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold}
-.pno{background:#78350f;color:#fbbf24;border:1px solid #f59e0b;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold}
+.sub{font-size:11px;color:#7a3b58;font-weight:600}
+input,select,textarea{background:#ffffff;border:2px solid #1a0b12;color:#1a0b12;padding:8px;border-radius:8px;font-size:14px;width:100%;box-sizing:border-box;font-weight:700}
+.num{width:105px;text-align:right;font-weight:900;color:#0b7a5c}
+.btn{background:linear-gradient(90deg,#ff4d94,#ff85b3);color:#1a0b12;border:2px solid #1a0b12;padding:9px 12px;border-radius:99px;font-weight:900;font-size:12px;text-transform:uppercase;box-shadow:2px 2px 0 #1a0b12}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-tag{background:#ffe0ed;color:#1a0b12;border:1.5px solid #1a0b12;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.btn-red{background:#1a0b12;color:#ff85b3;border:1.5px solid #1a0b12;box-shadow:none}
+.paid{text-decoration:line-through;opacity:.45}
+.pyes{background:#1a0b12;color:#5efce8;border:1.5px solid #1a0b12;padding:4px 9px;border-radius:99px;font-size:10px;font-weight:900}
+.pno{background:#ff4d94;color:#fff;border:1.5px solid #1a0b12;padding:4px 9px;border-radius:99px;font-size:10px;font-weight:900}
+.chk-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#1a0b12;font-weight:800;margin-bottom:8px}
+.chk-row input{width:16px;height:16px;accent-color:#1a0b12}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 </head>
 <body>
-<header><h1>Finance Tracker</h1><span class="badge" id="badge">Ready v12</span></header>
+<header><h1>💀🎀 Punk Stash</h1><span class="badge" id="badge">Pink Punk</span></header>
+<div class="checker"></div>
 <div class="wrap">
   <div class="grid">
-    <div class="box"><div class="lbl">Total Bank Funds</div><div class="val green" id="tBank">₱0.00</div></div>
-    <div class="box"><div class="lbl">Total Income (1-3)</div><div class="val purple" id="tInc">₱0.00</div></div>
-    <div class="box"><div class="lbl">Unpaid Loans/School</div><div class="val red" id="tDebt">₱0.00</div></div>
-    <div class="box"><div class="lbl">Monthly Bills</div><div class="val amber" id="tBill">₱0.00</div></div>
+    <div class="box"><div class="lbl">💀 Bank Stash</div><div class="val green" id="tBank">₱0.00</div></div>
+    <div class="box"><div class="lbl">🎀 Net Earnings</div><div class="val purple" id="tInc">₱0.00</div><div class="sub-val" id="tIncSub">Gross: ₱0.00</div></div>
+    <div class="box"><div class="lbl">⚡ Unpaid Debt</div><div class="val red" id="tDebt">₱0.00</div></div>
+    <div class="box"><div class="lbl">🖤 Daily Spend</div><div class="val amber" id="tTxTop">₱0.00</div><div class="sub-val" id="tBillSub">Bills Due: ₱0.00</div></div>
   </div>
   <div class="tabs">
-    <button type="button" class="tab on" id="tb-banks" onclick="go('banks')">Banks</button>
-    <button type="button" class="tab" id="tb-inc" onclick="go('inc')">Income 1-3</button>
-    <button type="button" class="tab" id="tb-loans" onclick="go('loans')">Loans</button>
-    <button type="button" class="tab" id="tb-bills" onclick="go('bills')">Bills</button>
-    <button type="button" class="tab" id="tb-tx" onclick="go('tx')">Daily Spend</button>
-    <button type="button" class="tab" id="tb-bak" onclick="go('bak')">Backup</button>
+    <button type="button" class="tab on" id="tb-banks" onclick="go('banks')">💀 Banks</button>
+    <button type="button" class="tab" id="tb-inc" onclick="go('inc')">🎀 Income 1-3</button>
+    <button type="button" class="tab" id="tb-tx" onclick="go('tx')">🖤 Daily Spend</button>
+    <button type="button" class="tab" id="tb-bills" onclick="go('bills')">🎸 Bills</button>
+    <button type="button" class="tab" id="tb-loans" onclick="go('loans')">⚡ Loans</button>
+    <button type="button" class="tab" id="tb-bak" onclick="go('bak')">💾 Backup</button>
   </div>
   <div id="sc-banks" class="sec on">
     <div class="card">
-      <div class="hd"><span>Bank & E-Wallet Funds</span><span class="sub">Edit amount</span></div>
+      <div class="hd"><span>💀 Bank & E-Wallet Stash</span><span class="sub">Tap to edit</span></div>
       <div id="bankList"></div>
       <div class="grid" style="margin-top:10px;margin-bottom:8px">
         <input type="text" id="nbName" placeholder="Bank / Goal Name">
         <input type="number" id="nbBal" placeholder="Amount (₱)" step="0.01">
       </div>
-      <button type="button" class="btn" style="width:100%" onclick="addBank()">+ Add Account</button>
+      <button type="button" class="btn" style="width:100%" onclick="addBank()">+ Add Stash Account</button>
     </div>
   </div>
   <div id="sc-inc" class="sec">
@@ -70,7 +77,13 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
       <div class="box"><div class="lbl" id="lI3">Income 3</div><div class="val purple" id="vI3">₱0.00</div></div>
     </div>
     <div class="card">
-      <div class="hd"><span>Add Income Entry</span></div>
+      <div class="hd"><span>🎀 Auto-Deduct Settings</span></div>
+      <label class="chk-row"><input type="checkbox" id="optBill" onchange="togOpt()"> Auto-deduct PAID Bills from Net Earnings</label>
+      <label class="chk-row"><input type="checkbox" id="optTx" onchange="togOpt()"> Auto-deduct Daily Spend from Net Earnings</label>
+      <label class="chk-row" style="margin-bottom:0"><input type="checkbox" id="optLoan" onchange="togOpt()"> Auto-deduct PAID Loans from Net Earnings</label>
+    </div>
+    <div class="card">
+      <div class="hd"><span>🎀 Log New Income</span></div>
       <div class="grid">
         <select id="incSrc"></select>
         <input type="number" id="incAmt" placeholder="Amount (₱)" step="0.01">
@@ -82,7 +95,7 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
       <button type="button" class="btn" style="width:100%" onclick="addInc()">+ Save Income</button>
     </div>
     <div class="card">
-      <div class="hd"><span>Rename Income 1, 2, 3</span></div>
+      <div class="hd"><span>✏️ Rename Income 1, 2, 3</span></div>
       <div class="grid3" style="margin-bottom:8px">
         <input type="text" id="rn1" placeholder="Income 1">
         <input type="text" id="rn2" placeholder="Income 2">
@@ -90,12 +103,33 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
       </div>
       <button type="button" class="btn btn-sm" style="width:100%" onclick="saveNames()">Update Names</button>
     </div>
-    <div class="card"><div class="hd"><span>Income History</span></div><div id="incList"></div></div>
+    <div class="card"><div class="hd"><span>🎀 Income History</span></div><div id="incList"></div></div>
   </div>
-  <div id="sc-loans" class="sec"><div id="loanList"></div></div>
+  <div id="sc-tx" class="sec">
+    <div class="card">
+      <div class="hd"><span>🖤 Log Daily Expense (Even Small Ones!)</span></div>
+      <div class="tags">
+        <button type="button" class="btn-tag" onclick="setTag('Food / Snacks')">🍔 Food</button>
+        <button type="button" class="btn-tag" onclick="setTag('Gas')">⛽ Gas</button>
+        <button type="button" class="btn-tag" onclick="setTag('Toll / Parking')">🛣️ Toll/Park</button>
+        <button type="button" class="btn-tag" onclick="setTag('Kape / Drinks')">🧋 Kape</button>
+        <button type="button" class="btn-tag" onclick="setTag('Grocery / Stocks')">🛒 Grocery</button>
+      </div>
+      <div class="grid">
+        <input type="number" id="txAmt" placeholder="Amount (₱)" step="0.01">
+        <select id="txBank"></select>
+      </div>
+      <div style="margin-bottom:8px"><input type="text" id="txDesc" placeholder="Spent on (e.g. Kape ₱39, Gas ₱500)"></div>
+      <button type="button" class="btn" style="width:100%" onclick="addTx()">+ Save Expense</button>
+    </div>
+    <div class="card">
+      <div class="hd"><span>🖤 Spending Log (Total: <span class="red" id="tTx">₱0.00</span>)</span><button type="button" class="btn btn-sm btn-red" onclick="clearTx()">Clear All</button></div>
+      <div id="txList"></div>
+    </div>
+  </div>
   <div id="sc-bills" class="sec">
     <div class="card">
-      <div class="hd"><span>Monthly Bills</span><button type="button" class="btn btn-sm" onclick="resetBills()">Reset Month</button></div>
+      <div class="hd"><span>🎸 Monthly Bills (Auto-Deduct)</span><button type="button" class="btn btn-sm" onclick="resetBills()">Reset Month</button></div>
       <div id="billList"></div>
       <div class="grid" style="margin-top:10px;margin-bottom:8px">
         <input type="text" id="blName" placeholder="Bill Name">
@@ -103,70 +137,46 @@ input,select,textarea{background:#0f172a;border:1px solid #334155;color:#fff;pad
       </div>
       <div class="grid" style="margin-bottom:0">
         <input type="text" id="blDue" placeholder="Due (e.g. 15th)">
-        <button type="button" class="btn" onclick="addBill()">+ Add Bill</button>
-      </div>
-    </div>
-  </div>
-  <div id="sc-tx" class="sec">
-    <div class="card">
-      <div class="hd"><span>Log Daily Spending</span></div>
-      <div class="grid">
-        <input type="number" id="txAmt" placeholder="Amount (₱)" step="0.01">
-        <select id="txBank"></select>
-      </div>
-      <div style="margin-bottom:8px"><input type="text" id="txDesc" placeholder="Spent on (e.g. Gas, Food)"></div>
-      <button type="button" class="btn" style="width:100%" onclick="addTx()">Save Expense</button>
-    </div>
-    <div class="card"><div class="hd"><span>Spending History (Total: <span class="red" id="tTx">₱0.00</span>)</span></div><div id="txList"></div></div>
-  </div>
-  <div id="sc-bak" class="sec">
-    <div class="card">
-      <div class="hd"><span>Backup & Restore</span></div>
-      <div style="display:flex;gap:6px;margin-bottom:8px">
-        <button type="button" class="btn btn-sm" onclick="expData()">Copy Backup</button>
-        <button type="button" class="btn btn-sm" onclick="impData()">Restore</button>
-        <button type="button" class="btn btn-sm btn-red" onclick="rstData()">Reset CSV</button>
-      </div>
-      <textarea id="bakBox" rows="4" placeholder="Backup JSON..."></textarea>
-    </div>
-  </div>
-</div>
-<script>
-var KEY='ft_alexis_v12',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
+        <script>
+var KEY='ft_alexis_v17',DEF={banks:[{id:'b1',name:'GoTyme',bal:30254},{id:'b2',name:'Cebuana',bal:4862.94},{id:'b3',name:'BPI',bal:4000},{id:'b4',name:'CIMB',bal:3296},{id:'b5',name:'UnionBank',bal:500},{id:'b6',name:'MariBank',bal:0},{id:'b7',name:'VYBE',bal:0},{id:'b8',name:'GCash',bal:0}],incNames:['Income 1','Income 2','Income 3'],incomes:[],deductBills:true,deductTx:true,deductLoans:false,bills:[{name:'Electric',amt:4000,due:'3rd of month',paid:false},{name:'Water',amt:500,due:'23rd of month',paid:false},{name:'Internet',amt:1250,due:'27th of month',paid:false}],loans:[{name:'CIMB Loan (18 Payments)',note:'Monthly',items:['DEC','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEPT','OCT','NOV','DEC 2','JAN 2','FEB 2','MAR 2'].map(function(m){return{m:m,amt:5000,paid:false}})},{name:'Shopee Loan (4 Payments)',note:'Monthly',items:[{m:'DEC',amt:4501.59,paid:false},{m:'JAN',amt:3487.41,paid:false},{m:'FEB',amt:2410.41,paid:false},{m:'MAR',amt:1599.57,paid:false}]},{name:'School Tuition / Fee',note:'Every 10th',items:['DEC','JAN','FEB','MAR','APR'].map(function(m){return{m:m,amt:2000,paid:false}})},{name:'GCredit (Ref: ₱6,271.07)',note:'Every 4th',items:[{m:'DEC',amt:1000,paid:true},{m:'JAN',amt:1000,paid:false},{m:'FEB',amt:1000,paid:false},{m:'MAR',amt:1000,paid:false},{m:'APR',amt:1000,paid:false},{m:'MAY',amt:1000,paid:false}]},{name:'MariBank Loan',note:'Every 11th',items:[{m:'DEC',amt:5367.5,paid:true},{m:'JAN',amt:5367.5,paid:false},{m:'FEB',amt:5367.5,paid:false}]}],tx:[]};
 var db=null;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!db||!db.banks){var o=null;try{o=JSON.parse(localStorage.getItem('ft_alexis_v8'))}catch(e){}db=o&&o.banks?o:JSON.parse(JSON.stringify(DEF))}
-if(!Array.isArray(db.incNames)||db.incNames.length<3)db.incNames=['Income 1','Income 2','Income 3'];if(!Array.isArray(db.incomes))db.incomes=[];
+if(!db||!db.banks){var o=null;try{o=JSON.parse(localStorage.getItem('ft_alexis_v16')||localStorage.getItem('ft_alexis_v15')||localStorage.getItem('ft_alexis_v14')||localStorage.getItem('ft_alexis_v8'))}catch(e){}db=o&&o.banks?o:JSON.parse(JSON.stringify(DEF))}
+if(!Array.isArray(db.incNames)||db.incNames.length<3)db.incNames=['Income 1','Income 2','Income 3'];if(!Array.isArray(db.incomes))db.incomes=[];if(typeof db.deductBills!=='boolean')db.deductBills=true;if(typeof db.deductTx!=='boolean')db.deductTx=true;if(typeof db.deductLoans!=='boolean')db.deductLoans=false;
 function php(n){return'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function go(id){var t=document.querySelectorAll('.tab'),s=document.querySelectorAll('.sec');for(var i=0;i<t.length;i++)t[i].classList.remove('on');for(var j=0;j<s.length;j++)s[j].classList.remove('on');document.getElementById('tb-'+id).classList.add('on');document.getElementById('sc-'+id).classList.add('on')}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved ✓';setTimeout(function(){b.textContent='Ready v12'},1000);draw()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}var b=document.getElementById('badge');b.textContent='Saved 💀';setTimeout(function(){b.textContent='Pink Punk'},1000);draw()}
 function draw(){
-var sb=0,sd=0,sbl=0,stx=0,i1=0,i2=0,i3=0;
-for(var i=0;i<db.banks.length;i++)sb+=Number(db.banks[i].bal||0);
-for(var l=0;l<db.loans.length;l++)for(var k=0;k<db.loans[l].items.length;k++)if(!db.loans[l].items[k].paid)sd+=Number(db.loans[l].items[k].amt||0);
-for(var m=0;m<db.bills.length;m++)sbl+=Number(db.bills[m].amt||0);
-for(var t=0;t<db.tx.length;t++)stx+=Number(db.tx[t].amt||0);
-for(var c=0;c<db.incomes.length;c++){var x=db.incomes[c];if(x.src===0)i1+=Number(x.amt);else if(x.src===1)i2+=Number(x.amt);else i3+=Number(x.amt)}
-document.getElementById('tBank').textContent=php(sb);document.getElementById('tInc').textContent=php(i1+i2+i3);document.getElementById('tDebt').textContent=php(sd);document.getElementById('tBill').textContent=php(sbl);document.getElementById('tTx').textContent=php(stx);
-document.getElementById('lI1').textContent=db.incNames[0];document.getElementById('lI2').textContent=db.incNames[1];document.getElementById('lI3').textContent=db.incNames[2];
-document.getElementById('vI1').textContent=php(i1);document.getElementById('vI2').textContent=php(i2);document.getElementById('vI3').textContent=php(i3);
-document.getElementById('rn1').value=db.incNames[0];document.getElementById('rn2').value=db.incNames[1];document.getElementById('rn3').value=db.incNames[2];
-document.getElementById('incSrc').innerHTML=''+db.incNames[0]+''+db.incNames[1]+''+db.incNames[2]+'';
-var bh='',sh='',ibh='Record only (no bank)';
-for(var i=0;i<db.banks.length;i++){var b=db.banks[i];bh+=''+b.name+'X';sh+=''+b.name+' ('+php(b.bal)+')';ibh+='Add to '+b.name+''}
-document.getElementById('bankList').innerHTML=bh;document.getElementById('txBank').innerHTML=sh;document.getElementById('incBank').innerHTML=ibh;
-var ih=db.incomes.length?'':'No income logged yet.';
-for(var c=db.incomes.length-1;c>=0;c--){var ic=db.incomes[c];ih+=''+(db.incNames[ic.src]||'Income')+(ic.note?' — '+ic.note:'')+''+ic.date+' • '+ic.bank+'+'+php(ic.amt)+'X'}
-document.getElementById('incList').innerHTML=ih;
-var lh='';
-for(var l=0;l<db.loans.length;l++){var ln=db.loans[l],rem=0,rows='';for(var k=0;k<ln.items.length;k++){var it=ln.items[k];if(!it.paid)rem+=Number(it.amt);rows+=''+it.m+''+php(it.amt)+''+(it.paid?'PAID':'MARK PAID')+''}lh+=''+ln.name+''+ln.note+'UNPAID'+php(rem)+''+rows+''}
-document.getElementById('loanList').innerHTML=lh;
-var blh='';
-for(var m=0;m<db.bills.length;m++){var bl=db.bills[m];blh+=''+bl.name+'Due: '+bl.due+''+php(bl.amt)+''+(bl.paid?'PAID':'UNPAID')+'X'}
-document.getElementById('billList').innerHTML=blh;
-var th=db.tx.length?'':'No expenses logged yet.';
-for(var t=db.tx.length-1;t>=0;t--){var x=db.tx[t];th+=''+x.desc+''+x.date+' • '+x.bank+'-'+php(x.amt)+'X'}
-document.getElementById('txList').innerHTML=th
+  var sb=0,sd=0,sblUnpaid=0,sblPaid=0,slnPaid=0,stx=0,i1=0,i2=0,i3=0;
+  for(var i=0;i<db.banks.length;i++)sb+=Number(db.banks[i].bal||0);
+  for(var l=0;l<db.loans.length;l++)for(var k=0;k<db.loans[l].items.length;k++){var it=db.loans[l].items[k];if(!it.paid)sd+=Number(it.amt||0);else slnPaid+=Number(it.amt||0)}
+  for(var m=0;m<db.bills.length;m++){var bl=db.bills[m];if(!bl.paid)sblUnpaid+=Number(bl.amt||0);else sblPaid+=Number(bl.amt||0)}
+  for(var t=0;t<db.tx.length;t++)stx+=Number(db.tx[t].amt||0);
+  for(var c=0;c<db.incomes.length;c++){var x=db.incomes[c];if(x.src===0)i1+=Number(x.amt);else if(x.src===1)i2+=Number(x.amt);else i3+=Number(x.amt)}
+  var gross=i1+i2+i3,ded=(db.deductBills?sblPaid:0)+(db.deductTx?stx:0)+(db.deductLoans?slnPaid:0),net=gross-ded;
+  document.getElementById('tBank').textContent=php(sb);document.getElementById('tInc').textContent=php(net);document.getElementById('tIncSub').textContent='Gross: '+php(gross)+' (-'+php(ded)+')';document.getElementById('tDebt').textContent=php(sd);document.getElementById('tTxTop').textContent=php(stx);document.getElementById('tBillSub').textContent='Unpaid Bills: '+php(sblUnpaid);document.getElementById('tTx').textContent=php(stx);
+  document.getElementById('optBill').checked=db.deductBills;document.getElementById('optTx').checked=db.deductTx;document.getElementById('optLoan').checked=db.deductLoans;
+  document.getElementById('lI1').textContent='🎀 '+db.incNames[0];document.getElementById('lI2').textContent='🎀 '+db.incNames[1];document.getElementById('lI3').textContent='🎀 '+db.incNames[2];
+  document.getElementById('vI1').textContent=php(i1);document.getElementById('vI2').textContent=php(i2);document.getElementById('vI3').textContent=php(i3);
+  document.getElementById('rn1').value=db.incNames[0];document.getElementById('rn2').value=db.incNames[1];document.getElementById('rn3').value=db.incNames[2];
+  document.getElementById('incSrc').innerHTML='<option value="0">'+db.incNames[0]+'</option><option value="1">'+db.incNames[1]+'</option><option value="2">'+db.incNames[2]+'</option>';
+  var bh='',sh='<option value="-1">Cash / Earnings Only</option>',ibh='<option value="-1">Record only (no bank)</option>';
+  for(var i=0;i<db.banks.length;i++){var b=db.banks[i];bh+='<div class="row"><div><b>💀 '+b.name+'</b></div><div style="display:flex;gap:6px"><input type="number" step="0.01" class="num" value="'+b.bal+'" onchange="updBank('+i+',this.value)"><button type="button" class="btn btn-sm btn-red" onclick="delBank('+i+')">X</button></div></div>';sh+='<option value="'+i+'">Deduct '+b.name+' ('+php(b.bal)+')</option>';ibh+='<option value="'+i+'">Add to '+b.name+'</option>'}
+  document.getElementById('bankList').innerHTML=bh;document.getElementById('txBank').innerHTML=sh;document.getElementById('incBank').innerHTML=ibh;
+  var ih=db.incomes.length?'':'<div class="sub">No income logged yet.</div>';
+  for(var c=db.incomes.length-1;c>=0;c--){var ic=db.incomes[c];ih+='<div class="row"><div><b>🎀 '+(db.incNames[ic.src]||'Income')+(ic.note?' — '+ic.note:'')+'</b><div class="sub">'+ic.date+' • '+ic.bank+'</div></div><div style="display:flex;align-items:center;gap:6px"><b class="purple">+'+php(ic.amt)+'</b><button type="button" class="btn btn-sm btn-red" onclick="delInc('+c+')">X</button></div></div>'}
+  document.getElementById('incList').innerHTML=ih;
+  var lh='';
+  for(var l=0;l<db.loans.length;l++){var ln=db.loans[l],rem=0,rows='';for(var k=0;k<ln.items.length;k++){var it=ln.items[k];if(!it.paid)rem+=Number(it.amt);rows+='<div class="row"><div class="'+(it.paid?'paid':'')+'"><b>'+it.m+'</b></div><div style="display:flex;align-items:center;gap:8px"><span class="'+(it.paid?'paid':'')+'">'+php(it.amt)+'</span><button type="button" class="'+(it.paid?'pyes':'pno')+'" onclick="togLoan('+l+','+k+')">'+(it.paid?'PAID ✓':'MARK PAID')+'</button></div></div>'}lh+='<div class="card"><div class="hd"><div><div>⚡ '+ln.name+'</div><div class="sub">'+ln.note+'</div></div><div style="text-align:right"><div class="sub">UNPAID</div><div class="red">'+php(rem)+'</div></div></div>'+rows+'</div>'}
+  document.getElementById('loanList').innerHTML=lh;
+  var blh='';
+  for(var m=0;m<db.bills.length;m++){var bl=db.bills[m];blh+='<div class="row"><div class="'+(bl.paid?'paid':'')+'"><b>🎸 '+bl.name+'</b><div class="sub">Due: '+bl.due+(bl.paid?' • Deducted from Earnings':'')+'</div></div><div style="display:flex;align-items:center;gap:6px"><span class="'+(bl.paid?'paid':'')+'">'+php(bl.amt)+'</span><button type="button" class="'+(bl.paid?'pyes':'pno')+'" onclick="togBill('+m+')">'+(bl.paid?'PAID ✓':'UNPAID')+'</button><button type="button" class="btn btn-sm btn-red" onclick="delBill('+m+')">X</button></div></div>'}
+  document.getElementById('billList').innerHTML=blh;
+  var th=db.tx.length?'':'<div class="sub">No daily expenses logged yet.</div>';
+  for(var t=db.tx.length-1;t>=0;t--){var x=db.tx[t];th+='<div class="row"><div><b>🖤 '+x.desc+'</b><div class="sub">'+x.date+' • '+x.bank+'</div></div><div style="display:flex;align-items:center;gap:6px"><b class="red">-'+php(x.amt)+'</b><button type="button" class="btn btn-sm btn-red" onclick="delTx('+t+')">X</button></div></div>'}
+  document.getElementById('txList').innerHTML=th
 }
+function togOpt(){db.deductBills=document.getElementById('optBill').checked;db.deductTx=document.getElementById('optTx').checked;db.deductLoans=document.getElementById('optLoan').checked;save()}
+function setTag(txt){var el=document.getElementById('txDesc');el.value=txt;document.getElementById('txAmt').focus()}
 function updBank(i,v){db.banks[i].bal=parseFloat(v)||0;save()}
 function addBank(){var n=document.getElementById('nbName').value.trim(),b=parseFloat(document.getElementById('nbBal').value)||0;if(!n)return alert('Enter name');db.banks.push({id:'b'+Date.now(),name:n,bal:b});document.getElementById('nbName').value='';document.getElementById('nbBal').value='';save()}
 function delBank(i){if(confirm('Delete account?')){db.banks.splice(i,1);save()}}
@@ -176,14 +186,15 @@ function saveNames(){db.incNames=[document.getElementById('rn1').value.trim()||'
 function togLoan(l,k){db.loans[l].items[k].paid=!db.loans[l].items[k].paid;save()}
 function togBill(m){db.bills[m].paid=!db.bills[m].paid;save()}
 function resetBills(){for(var i=0;i<db.bills.length;i++)db.bills[i].paid=false;save()}
-function addBill(){var n=document.getElementById('blName').value.trim(),a=parseFloat(document.getElementById('blAmt').value)||0,d=document.getElementById('blDue').value.trim()||'Monthly';if(!n||a<=0)return alert('Enter bill name and amount');db.bills.push({name:n,amt:a,due:d,paid:false});document.getElementById('blName').value='';document.getElementById('blAmt').value='';document.getElementById('blDue').value='';save()}
+          function addBill(){var n=document.getElementById('blName').value.trim(),a=parseFloat(document.getElementById('blAmt').value)||0,d=document.getElementById('blDue').value.trim()||'Monthly';if(!n||a<=0)return alert('Enter bill name and amount');db.bills.push({name:n,amt:a,due:d,paid:false});document.getElementById('blName').value='';document.getElementById('blAmt').value='';document.getElementById('blDue').value='';save()}
 function delBill(m){if(confirm('Delete bill?')){db.bills.splice(m,1);save()}}
-function addTx(){var am=parseFloat(document.getElementById('txAmt').value),ds=document.getElementById('txDesc').value.trim(),bi=parseInt(document.getElementById('txBank').value,10);if(!ds||!am||am<=0)return alert('Enter note and amount');var bk=db.banks[bi];if(bk)bk.bal=Number(bk.bal)-am;db.tx.push({amt:am,desc:ds,bank:bk?bk.name:'Cash',date:new Date().toLocaleDateString('en-PH')});document.getElementById('txAmt').value='';document.getElementById('txDesc').value='';save()}
+function addTx(){var am=parseFloat(document.getElementById('txAmt').value),ds=document.getElementById('txDesc').value.trim(),bi=parseInt(document.getElementById('txBank').value,10);if(!ds||!am||am<=0)return alert('Enter note and amount');var bkName='Cash / Earnings';if(bi>=0&&db.banks[bi]){db.banks[bi].bal=Number(db.banks[bi].bal)-am;bkName=db.banks[bi].name}db.tx.push({amt:am,desc:ds,bank:bkName,date:new Date().toLocaleDateString('en-PH')});document.getElementById('txAmt').value='';document.getElementById('txDesc').value='';save()}
 function delTx(t){db.tx.splice(t,1);save()}
+function clearTx(){if(confirm('Clear all daily spending entries?')){db.tx=[];save()}}
 function expData(){document.getElementById('bakBox').value=JSON.stringify(db);alert('Backup generated in box below!')}
 function impData(){try{var p=JSON.parse(document.getElementById('bakBox').value);if(!p.banks)throw 0;db=p;save();alert('Restored!')}catch(e){alert('Invalid JSON')}}
 function rstData(){if(confirm('Reset to original CSV?')){db=JSON.parse(JSON.stringify(DEF));save()}}
 draw();
-  </script>
+          </script>
 </body>
 </html>
