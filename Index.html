@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Personal Finance Tracker</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header { background: var(--card); padding: 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 0.7rem; background: rgba(34,197,94,0.15); color: var(--green); padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(34,197,94,0.3); }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+    .val-green { color: var(--green); }
+    .val-red { color: var(--red); }
+    .val-amber { color: var(--amber); }
+    .val-blue { color: var(--accent); }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 0.95rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .row:last-child { border-bottom: none; }
+    .row-main { flex: 1; }
+    .row-title { font-size: 0.9rem; font-weight: 600; }
+    .row-sub { font-size: 0.75rem; color: var(--muted); }
+    .row-right { display: flex; align-items: center; gap: 8px; }
+
+    input[type="number"], input[type="text"], select {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.85rem; width: 100%;
+    }
+    .inline-input { width: 105px !important; text-align: right; font-weight: 600; }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .paid-tag { text-decoration: line-through; opacity: 0.55; }
+    .pill-paid { background: rgba(34,197,94,0.2); color: var(--green); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(34,197,94,0.4); }
+    .pill-unpaid { background: rgba(245,158,11,0.15); color: var(--amber); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(245,158,11,0.4); }
+    .backup-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <span>Finance Tracker</span>
+    <span class="badge" id="saveStatus">Saved Locally</span>
+  </h1>
+</header>
+
+<div class="container">
+  <!-- TOP SUMMARY -->
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Bank Funds</div>
+      <div class="stat-val val-green" id="totalBank">₱0.00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Unpaid Loans & School</div>
+      <div class="stat-val val-red" id="totalDebt">₱0.00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Monthly Fixed Bills</div>
+      <div class="stat-val val-amber" id="totalBills">₱0.00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Logged Spending / Income</div>
+      <div class="stat-val val-blue" id="netTx">₱0.00</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('banks', this)">Banks & Savings</button>
+    <button class="tab-btn" onclick="switchTab('loans', this)">Loans & Installments</button>
+    <button class="tab-btn" onclick="switchTab('bills', this)">Monthly Bills</button>
+    <button class="tab-btn" onclick="switchTab('tx', this)">Daily Log</button>
+    <button class="tab-btn" onclick="switchTab('backup', this)">Backup / Reset</button>
+  </div>
+
+  <!-- 1. BANKS & SAVINGS -->
+  <div id="tab-banks" class="section active">
+    <div class="card">
+      <div class="card-header">
+        <span>Bank & E-Wallet Balances</span>
+        <span style="font-size:0.75rem;color:var(--muted)">Tap amount to edit</span>
+      </div>
+      <div id="bankList"></div>
+      <div class="form-grid" style="margin-top:12px;">
+        <input type="text" id="newBankName" placeholder="New Bank / Goal Name" />
+        <input type="number" id="newBankBal" placeholder="Amount (₱)" step="0.01" />
+      </div>
+      <button class="btn" style="width:100%;margin-top:8px;" onclick="addBank()">+ Add Account / Savings Goal</button>
+    </div>
+  </div>
+
+  <!-- 2. LOANS & INSTALLMENTS -->
+  <div id="tab-loans" class="section">
+    <div id="loanContainer"></div>
+  </div>
+
+  <!-- 3. MONTHLY BILLS -->
+  <div id="tab-bills" class="section">
+    <div class="card">
+      <div class="card-header">
+        <span>Recurring Monthly Bills</span>
+        <button class="btn btn-sm btn-outline" onclick="resetBillsPaid()">Reset Month</button>
+      </div>
+      <div id="billList"></div>
+      <div class="form-grid" style="margin-top:12px;">
+        <input type="text" id="newBillName" placeholder="Bill Name (e.g. WiFi)" />
+        <input type="number" id="newBillAmt" placeholder="Amount (₱)" step="0.01" />
+      </div>
+      <div class="form-grid">
+        <input type="text" id="newBillDue" placeholder="Due Date (e.g. 15th)" />
+        <button class="btn" onclick="addBill()">+ Add Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DAILY SPENDING & INCOME LOG -->
+  <div id="tab-tx" class="section">
+    <div class="card">
+      <div class="card-header"><span>Add Spending or Income (Apol)</span></div>
+      <div class="form-grid">
+        <select id="txType">
+          <option value="expense">Expense (-)</option>
+          <option value="income">Income (+)</option>
+        </select>
+        <input type="number" id="txAmt" placeholder="Amount (₱)" step="0.01" />
+      </div>
+      <div class="form-grid">
+        <input type="text" id="txDesc" placeholder="Description (e.g. Gas, Apol Aug)" />
+        <select id="txBank"></select>
+      </div>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="txUpdateBank" checked style="width:auto;" />
+        <label for="txUpdateBank" style="font-size:0.8rem;color:var(--muted);">Automatically adjust selected bank balance</label>
+      </div>
+      <button class="btn" style="width:100%;margin-top:10px;" onclick="addTransaction()">Save Entry</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span>Transaction History</span></div>
+      <div id="txList"></div>
+    </div>
+  </div>
+
+  <!-- 5. BACKUP & RESTORE -->
+  <div id="tab-backup" class="section">
+    <div class="card">
+      <div class="card-header"><span>Data Backup & Restore</span></div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+        Your edits save automatically in your phone's browser storage. Export a backup copy anytime so you never lose your data if you switch phones or clear browser history.
+      </p>
+      <div class="backup-bar">
+        <button class="btn" onclick="exportData()">Copy / Export Backup</button>
+        <button class="btn btn-outline" onclick="importData()">Paste / Restore Backup</button>
+        <button class="btn btn-danger" onclick="factoryReset()">Reset to Original CSV</button>
+      </div>
+      <textarea id="backupBox" rows="5" placeholder="Backup JSON code appears here..." style="width:100%;margin-top:10px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:0.75rem;"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'personal_finance_tracker_v1';
+
+  const DEFAULT_DATA = {
+    banks: [
+      { id: 'b1', name: 'GoTyme', balance: 30254.00 },
+      { id: 'b2', name: 'Cebuana', balance: 4862.94 },
+      { id: 'b3', name: 'BPI', balance: 4000.00 },
+      { id: 'b4', name: 'CIMB', balance: 3296.00 },
+      { id: 'b5', name: 'UnionBank', balance: 500.00 },
+      { id: 'b6', name: 'MariBank', balance: 0.00 },
+      { id: 'b7', name: 'VYBE', balance: 0.00 },
